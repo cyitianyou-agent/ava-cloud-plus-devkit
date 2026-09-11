@@ -4,7 +4,19 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-09-11
+
+### Added
+
+- `implementing-ava-cloud-business-object` Skill，以单个业务对象为单位贯通 XML、Java BO/REST、TypeScript 枚举收发、Application/View、注册和保存重载验证。
+- 独立 `crystal-reports-to-jasper` 插件，分发原报表迁移 Skill 及其全部参考资料与模板。
+
 ### Changed
+
+- 仓库改为两个插件的 marketplace：Cloud+ 插件保留 `ava-cloud-plus-devkit` 标识，所有插件移入 `plugins/<plugin-name>/`，根目录不再是插件。
+- 报表迁移从 Cloud+ 插件移出；需要报表的原用户应另装 `crystal-reports-to-jasper`，原 Skill 名称保持不变，插件命名空间改变。
+- 多对象交付、单对象贯通和单层实现分别提供入口；报表与 Cloud+ 仅通过可选产物交接，不跨插件引用文件。
+- 校验、版本脚本、CI 和安装发布说明适配多插件归属、独立打包边界与统一版本发布。
 
 - 收紧完整交付 Skill 的触发范围；单层修复直接使用对应开发 Skill，前后端入口按改动范围读取源码与参考小节。
 - 连续交付复用已确认事实和未失效的验证证据，集中报告阶段结果；生成后仍需业务实现时合并构建，最终验收仅补缺失或失效的证据。
@@ -43,6 +55,7 @@
 - 安装、更新、贡献、安全与发布文档。
 - 本地校验、语义化版本更新和 GitHub Actions 工作流。
 
-[Unreleased]: https://github.com/cyitianyou-agent/ava-cloud-plus-devkit/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/cyitianyou-agent/ava-cloud-plus-devkit/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/cyitianyou-agent/ava-cloud-plus-devkit/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/cyitianyou-agent/ava-cloud-plus-devkit/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/cyitianyou-agent/ava-cloud-plus-devkit/releases/tag/v0.1.0

@@ -1,24 +1,44 @@
-# AVA Cloud+ 完整功能开发流程
+# AVA Cloud+ 对象开发与完整交付
 
-本流程用于需要跨业务模型、Java 后端、TypeScript PC 前端、数据库或报表交付的功能。局部修复不必机械执行全部阶段，但必须检查直接上下游。
+Cloud+ 插件提供三个尺度：单层实现、单对象贯通和多对象完整交付。横向 Skill 决定各层怎样写，纵向 Skill 说明同一对象如何对齐，交付 Skill 协调流程、事务与环境。报表迁移属于独立 `crystal-reports-to-jasper` 插件。
 
 ## 按任务规模选择入口
 
 | 当前需求 | 执行范围 |
 | --- | --- |
 | 布局、控件、事件或单个后端规则修复 | 对应前端或后端 Skill，定位故障点与直接契约，完成相关验证 |
-| 已有对象增加少量字段 | 确认模型增量后最小同步受影响实现；无需机械生成整个模块 |
-| 新对象、复杂集合或完整业务链路 | 交付编排，按需建模、生成候选、实现与最终验收 |
+| 单对象新增，或增加字段、集合、枚举和页面能力 | `implementing-ava-cloud-business-object`；确认增量后按需调用横向规范，不强制生成整个模块 |
+| 多对象流程、跨对象事务或包含环境落地的完整功能 | `delivering-ava-cloud-plus-feature`；对象实现复用纵向地图，统一环境与最终验收 |
 | 单独审阅或解释代码 | 按需读取规范，不自动生成、修改、部署或执行数据库命令 |
+| 独立 Crystal/Jasper 迁移 | 直接使用报表插件，不进入 Cloud+ 编排 |
 
 同一会话中已确认的模块事实、已读规范和未失效的构建证据直接复用。先在目标模块按符号定位并读取相关片段，已有代码不足以解释问题时才扩展搜索。阶段划分不要求重新开任务或逐阶段请求继续。
 
-## 流程拓扑
+## 单对象纵向地图
+
+以一个根对象及其子孙集合为单位，先确认本次变化需要经过哪些节点：
+
+```text
+Domain / Model / Property / RelatedBO
+  → Java BO / 集合 / 属性元数据 / 枚举
+  → App/Svc Repository / REST / Resolver
+  ↔ TS api / borep / DataConverter / BOFactory
+  → Application / IView / PC View
+  → index / Console / Mapping / Navigation / 语言资源
+  → 保存、查询重载与页面回显
+```
+
+XML 属性名、Java/TS 元数据名、数据库列名和 UI 绑定路径不是同一个名称；枚举也要区分数据库存储值、REST 传输值和 TS 枚举值。具体字段与收发示例见 [单对象纵向对照](../plugins/ava-cloud-plus-devkit/skills/implementing-ava-cloud-business-object/references/object-trace.md)。
+
+只改一个字段不新增 fetch/save 方法；只需要 List/Edit 不生成 Choose/Link；已有工厂、导航和稳定 ID 不重建。数据库演进按范围授权执行，代码同步与数据库已落地分开报告。
+
+## 完整交付拓扑
 
 ```text
 0. delivering-ava-cloud-plus-feature
    建立业务目标、范围、验收条件、受影响层和环境门禁
        ├── 业务功能主链
+       │   implementing-ava-cloud-business-object（对象级地图，按需）
        │   1. generating-ava-cloud-business-objects（模型变化或待校验时）
        │      创建、最小更新或校验修正最终 Domain XML
        │          ↓
@@ -32,7 +52,7 @@
        │   4. evolving-ava-cloud-plus-database（按需且需授权）
        │      落地结构、兼容 SQL、BO 元数据和初始化数据 ──┐
        │      无数据库变化时按范围跳过 ───────────────────┤
-       └── 报表旁路（报表需求才进入）
+       └── 独立报表插件（有需求且能力可用时）
            3c. converting-crystal-reports-to-jasper
                Report IR → JasperReports 7.x JRXML → 静态检查 ─┤
                                                                ↓
@@ -42,16 +62,19 @@
 
 后端和前端是共享模型后的两条实现分支。前端涉及 REST、Repository 或服务返回契约时，先稳定对应后端契约；纯 PC 页面、绑定或本地应用行为可以直接进入前端。报表是可选旁路，不阻塞无关业务模块开发。
 
+两个插件独立分发，不通过相对路径读取对方文件。Cloud+ 可以消费已有 JRXML 与脱敏验证证据；报表插件不可用时只标记该分支待交接，继续主链。若报表是用户要求的必要交付，缺失时整体仍为部分完成。只做报表时不要求安装 Cloud+。
+
 ## 阶段所有权与交接
 
 | 阶段 | 拥有的产物 | 必须交给下游的结果 |
 | --- | --- | --- |
 | 交付编排 | 交付契约和阶段状态 | 验收条件、受影响层、确认事实和环境条件 |
+| 单对象贯通 | 对象级身份、字段和能力对应关系 | 复用模型与实现证据；不另建阶段契约或覆盖横向规范 |
 | 业务模型 | 最终 `Domain` XML 语义 | XML、真实模型增量、推断和待确认项 |
 | 代码生成 | 候选代码和最小合并 | 候选目录、合并文件、跳过项和模板遗留项 |
 | Java 后端 | Java 运行时与服务契约 | BO/Repository/REST/行为、测试和构建结果 |
 | TypeScript 前端 | TypeScript PC 契约与界面 | 四层实现、注册、语言资源和构建结果 |
-| 报表迁移 | Report IR 与 JRXML | 静态对照证据及未验证的编译、数据、版式项 |
+| 报表迁移 | 上下文中的 Report IR 与正式 JRXML | 静态对照证据及未验证的编译、数据、版式项，不要求额外 IR 文件 |
 | 数据库 | 已授权环境中的落地结果 | 动作、结构、元数据和数据核验，不含凭据 |
 | 最终验收 | 验收矩阵和判定 | 证据、未运行项、剩余风险和责任阶段 |
 

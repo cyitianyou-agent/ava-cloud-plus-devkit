@@ -1,29 +1,31 @@
 # 发布指南
 
-本项目使用语义化版本 `MAJOR.MINOR.PATCH`，以根目录 `VERSION` 和 `.codex-plugin/plugin.json` 中的 `version` 为准，两者必须一致。
+本市场采用统一版本发布：根 `VERSION` 与 `plugins/*/.codex-plugin/plugin.json` 的 `version` 必须一致。两个插件可独立安装，但当前不采用独立版本号，以便一个 Git 标签完整还原市场快照。
 
 ## 版本选择
 
-- `PATCH`：修正文档、规则或模板，不引入不兼容行为。
-- `MINOR`：新增 Skill、模板或向后兼容能力。
-- `MAJOR`：删除 Skill、改变关键工作流或引入需要迁移的不兼容变更。
+- `PATCH`：兼容的文档、规则或模板修正。
+- `MINOR`：兼容地新增 Skill、模板或能力。
+- 不兼容的插件/Skill 移出、命名空间变化需明确迁移说明，并按语义化版本及 0.x 阶段约定选择版本，不作为无提示补丁发布。
+
+`0.3.0` 完成首次多插件拆分：Cloud+ 保留原插件标识，报表能力移入独立插件。后续普通维护不擅自执行版本升级。
 
 ## 发布步骤
 
-1. 从最新 `main` 创建发布分支。
-2. 运行 `python scripts/bump_version.py X.Y.Z`。
-3. 把 `CHANGELOG.md` 的 `[Unreleased]` 内容移动到 `[X.Y.Z] - YYYY-MM-DD`。
-4. 运行 `python scripts/validate.py`。
+1. 在准备发布的分支运行 `python scripts/bump_version.py X.Y.Z`，同步全部插件 manifest 与 `VERSION`。
+2. 把 `CHANGELOG.md` 的 `[Unreleased]` 内容移入 `[X.Y.Z] - YYYY-MM-DD`，更新比较链接和安装说明中的未发布提示。
+3. 运行 `python scripts/validate.py`、`python -m unittest discover -s scripts/tests` 和 `git diff --check`。
+4. 核对两个插件能各自分发，技能与资源无跨插件文件依赖，安装迁移说明准确。
 5. 提交并合并到 `main`。
-6. 创建并推送带注释标签：`git tag -a vX.Y.Z -m "Release vX.Y.Z"`。
-7. 运行 `git push origin main --follow-tags`。
+6. 经明确发布授权后创建并推送带注释标签，例如 `git tag -a vX.Y.Z -m "Release vX.Y.Z"`，再执行约定的推送。
 
-`release.yml` 会验证标签与 `VERSION` 一致，并用 `CHANGELOG.md` 自动创建 GitHub Release。普通用户跟随 `main`；要求可复现的用户可以把 marketplace 固定到版本标签。
+`release.yml` 验证整个市场、测试以及标签与 `VERSION` 的一致性，再创建 GitHub Release；当前 Release 说明取自带注释标签。普通用户可以跟随 `main`，要求可复现的用户可以固定市场标签。
 
 ## 发布前检查
 
-- 八个 Skill 均有合法 frontmatter，且目录内引用文件完整。
-- 没有本机绝对路径、凭据、连接串或临时输出进入仓库。
-- `VERSION`、manifest、Git 标签三者一致。
-- README 中的安装命令与实际 GitHub owner、仓库名一致。
-- 新版本已记录所有用户可见变化。
+- 市场恰有两个已登记插件；目录、manifest 名称与 source 路径一致。
+- Cloud+ 的 8 个 Skill 和报表的 1 个 Skill 归属正确，名称唯一、frontmatter 合法。
+- 插件仅引用自己分发的资源，可选跨插件协作没有磁盘路径依赖。
+- 插件内携带许可证；没有本机路径、凭据、连接串或临时产物。
+- `VERSION`、全部 manifest 和 Git 标签一致。
+- README、安装与迁移说明反映本次实际发布内容。

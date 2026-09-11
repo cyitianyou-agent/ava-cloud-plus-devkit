@@ -21,6 +21,8 @@ bsui/c PC 端界面实现
 
 ## 开发流程位置
 
+需要围绕同一个 BO 对齐 XML、Java、TypeScript 枚举与页面时，使用同插件的 [单对象贯通](../implementing-ava-cloud-business-object/SKILL.md) 作为地图；本 Skill 继续负责 TypeScript PC 实现规范，单层修改不额外加载纵向流程。
+
 本 Skill 消费已经确认的业务模型；涉及远程调用时还必须消费已经稳定的服务端契约：
 
 ```text

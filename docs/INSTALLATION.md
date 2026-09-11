@@ -1,75 +1,83 @@
 # 安装与更新指南
 
+以下说明适用于 `0.3.0` 起的多插件 marketplace：Cloud+ 与报表分别安装。`0.2.0` 及更早标签仍是单插件布局。
+
 ## 从 GitHub 安装
 
-注册 Git marketplace：
+注册市场：
 
 ```powershell
 codex plugin marketplace add cyitianyou-agent/ava-cloud-plus-devkit --ref main
 ```
 
-安装插件：
+开发 Cloud+ 业务模块：
 
 ```powershell
 codex plugin add ava-cloud-plus-devkit@ava-cloud-plus-devkit
 ```
 
-确认插件状态：
+需要 Crystal/Jasper 报表迁移时另装，也可以只安装此插件：
 
 ```powershell
-codex plugin list --marketplace ava-cloud-plus-devkit
+codex plugin add crystal-reports-to-jasper@ava-cloud-plus-devkit
 ```
 
-安装后新建 Codex 任务。已经打开的任务不会可靠地重新加载刚安装的 Skill。
+安装后新建 Codex 任务，使所选插件的 Skill 进入新任务。两个插件不要求同时安装。
 
-## 获取 GitHub 上的新版本
+## 从单插件版本迁移
 
-刷新单个 marketplace 并重新安装插件：
+1. 升级到 `0.3.0` 或更高版本时，运行 `codex plugin marketplace upgrade ava-cloud-plus-devkit` 刷新 Git 市场快照。
+2. 重新安装所需插件。Cloud+ 插件仍叫 `ava-cloud-plus-devkit`，其源目录由根目录改为 `plugins/ava-cloud-plus-devkit/`。
+3. 使用报表的用户另装 `crystal-reports-to-jasper`。原 `converting-crystal-reports-to-jasper` Skill 名称保留，但所属插件已改变。
+4. 新建任务。已打开任务或旧插件快照可能仍显示旧的报表能力，不应把它当作新版插件内容。
+
+本次没有替用户修改全局配置、卸载插件或清理缓存。若旧版本曾用稀疏拉取只包含根 `skills/`，需要调整该配置以包含新的 `plugins/` 和市场清单；常规完整拉取无需此操作。
+
+## 获取已发布更新
 
 ```powershell
 codex plugin marketplace upgrade ava-cloud-plus-devkit
 codex plugin add ava-cloud-plus-devkit@ava-cloud-plus-devkit
+codex plugin add crystal-reports-to-jasper@ava-cloud-plus-devkit
 ```
 
-也可以刷新所有已配置的 Git marketplace：
+仅执行所需插件的安装命令。`marketplace upgrade` 刷新 Git 来源，不用于刷新本地目录；后台刷新策略由客户端控制。
+
+## 固定版本
+
+CLI 支持 `owner/repo@ref` 或 `--ref`。例如旧版本可固定为：
 
 ```powershell
-codex plugin marketplace upgrade
+codex plugin marketplace add cyitianyou-agent/ava-cloud-plus-devkit --ref v0.2.0
 ```
 
-GitHub 仓库提供了可更新源，但后台自动刷新频率由 Codex 客户端控制。上述命令是立即取得最新版的确定方式。
+该标签是拆分前单插件版本，不包含独立报表插件或纵向 Skill。需要固定拆分后的首个版本时使用 `v0.3.0`。
 
-## 使用固定版本
+## 本地开发
 
-需要稳定复现时，可在注册 marketplace 时固定 Git 标签：
+先在仓库根运行校验和测试：
 
 ```powershell
-codex plugin marketplace add cyitianyou-agent/ava-cloud-plus-devkit@v0.1.0
+python scripts/validate.py
+python -m unittest discover -s scripts/tests
 ```
 
-固定标签不会跟随 `main` 更新。如需升级，应移除旧 marketplace 后用新标签重新注册。
-
-## 本地开发安装
-
-在仓库根目录运行：
+尚未注册同名市场时，在仓库根注册本地来源并安装所需插件：
 
 ```powershell
-codex plugin marketplace add E:\github\ava-cloud-plus-devkit
+codex plugin marketplace add .
 codex plugin add ava-cloud-plus-devkit@ava-cloud-plus-devkit
+codex plugin add crystal-reports-to-jasper@ava-cloud-plus-devkit
 ```
 
-修改后运行本地校验，再刷新 marketplace 并重新安装。不要手工编辑 Codex 的全局插件缓存。
+已有同名 Git 市场时先运行 `codex plugin marketplace list` 核对来源，不盲目覆盖或移除其他注册。本地重装后新建任务；如果客户端仍使用旧快照，通过客户端支持的更新/重装流程处理，不手工改缓存，也不为缓存刷新擅自升级仓库版本。
 
 ## 常见问题
 
-### marketplace 名称冲突
+- **插件不存在**：确认所用分支或标签为 `v0.3.0` 或更高版本，并包含拆分后的市场清单。
+- **新版 Skill 没有出现**：检查插件来源、所选插件和重新安装结果，并新建任务。
+- **只装 Cloud+ 后没有报表**：这是新插件边界；报表在独立插件中。
+- **仅装报表能否使用**：可以。RPT 二进制提取仍依赖目标环境已有能力；没有该能力时按 Skill 提供 RptToXml XML。
+- **仓库 owner 改变**：同步 README、本文档和 `plugins/*/.codex-plugin/plugin.json` 中的 URL。
 
-先运行 `codex plugin marketplace list` 查看已注册来源。如果已有同名 marketplace 指向其他仓库，请先确认来源再移除，避免误删其他插件来源。
-
-### 新 Skill 没有出现
-
-确认校验通过、marketplace 已升级且插件已重新安装，然后新建 Codex 任务。
-
-### GitHub 仓库 owner 不同
-
-本仓库发布地址为 `cyitianyou-agent/ava-cloud-plus-devkit`。如果未来迁移到其他 GitHub owner，必须同步修改 README、本文档以及 `.codex-plugin/plugin.json` 中的 URL。
+命令形态已用本机 `codex plugin marketplace add --help`、`marketplace upgrade --help` 和 `plugin add --help` 核对。源码校验不等于已执行客户端安装或远程发布。

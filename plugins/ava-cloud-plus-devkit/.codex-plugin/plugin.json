@@ -1,0 +1,43 @@
+{
+  "name": "ava-cloud-plus-devkit",
+  "version": "0.3.0",
+  "description": "AVA Cloud+ object-centered delivery with XML modeling, Java and TypeScript PC development, code generation, database evolution and verification.",
+  "author": {
+    "name": "cyitianyou-agent",
+    "email": "cyitianyou@gmail.com",
+    "url": "https://github.com/cyitianyou-agent"
+  },
+  "homepage": "https://github.com/cyitianyou-agent/ava-cloud-plus-devkit",
+  "repository": "https://github.com/cyitianyou-agent/ava-cloud-plus-devkit",
+  "license": "MIT",
+  "keywords": [
+    "ava-cloud-plus",
+    "codex",
+    "skills",
+    "business-object",
+    "code-generation",
+    "java-backend",
+    "database",
+    "verification",
+    "feature-delivery"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AVA Cloud+ Devkit",
+    "shortDescription": "AVA Cloud+ 单对象贯通、建模、前后端开发、数据库与验收",
+    "longDescription": "围绕单个业务对象贯通 XML、Java BO、Repository/REST、TypeScript 枚举转换和页面应用；保留按层开发技能以及多对象功能交付、数据库落地和验收。Crystal/Jasper 报表迁移由独立插件提供。",
+    "developerName": "cyitianyou-agent",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "围绕一个 AVA Cloud+ 业务对象，贯通 XML、Java、TypeScript 枚举转换和 PC 页面应用。",
+      "从业务需求开始，完成 AVA Cloud+ 功能的建模、前后端开发、数据库落地与验收。",
+      "检查这个对象的字段、集合、枚举收发、注册和保存重载链路是否一致。"
+    ],
+    "websiteURL": "https://github.com/cyitianyou-agent/ava-cloud-plus-devkit"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "crystal-reports-to-jasper",
+  "version": "0.3.0",
+  "description": "Convert Crystal Reports RPT/RptToXml metadata into portable JasperReports Library 7.x JRXML with SQL, parameter and layout semantics preserved.",
+  "author": {
+    "name": "cyitianyou-agent",
+    "email": "cyitianyou@gmail.com",
+    "url": "https://github.com/cyitianyou-agent"
+  },
+  "homepage": "https://github.com/cyitianyou-agent/ava-cloud-plus-devkit",
+  "repository": "https://github.com/cyitianyou-agent/ava-cloud-plus-devkit",
+  "license": "MIT",
+  "keywords": [
+    "crystal-reports",
+    "jasperreports",
+    "jrxml",
+    "report-migration",
+    "sql"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Crystal Reports → JasperReports",
+    "shortDescription": "独立迁移 Crystal 报表到 JasperReports 7.x JRXML",
+    "longDescription": "从 RPT 或 RptToXml 元数据迁移参数、SQL、字段、分组与版式，提供自包含转换规范、模板和静态复查。可独立使用，不依赖 AVA Cloud+ 工程或数据库连接。",
+    "developerName": "cyitianyou-agent",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "把这份 RptToXml XML 转为 JasperReports 7.x JRXML，并列出无法确定的转换项。"
+    ],
+    "websiteURL": "https://github.com/cyitianyou-agent/ava-cloud-plus-devkit"
+  }
+}

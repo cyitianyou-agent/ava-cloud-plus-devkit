@@ -1,6 +1,6 @@
 ---
 name: delivering-ava-cloud-plus-feature
-description: Use when 需要交付跨业务模型、前后端或数据库的 AVA Cloud+ 完整功能并协调阶段依赖；单层修复、布局调整、代码解释或审阅直接使用对应专用 Skill。
+description: Use when 需要协调多对象、跨对象业务流程或包含数据库落地的 AVA Cloud+ 完整交付；单对象字段、枚举和页面贯通使用 implementing-ava-cloud-business-object，单层修复使用对应开发 Skill。
 ---
 
 # 交付 AVA Cloud+ 完整功能
@@ -31,6 +31,8 @@ description: Use when 需要交付跨业务模型、前后端或数据库的 AVA
 
 先判断本轮增量是否需要跨层编排。单层局部任务直接进入对应开发 Skill，不建立全阶段契约或加载最终跨层验收；涉及多个文件不等于完整功能。用户明确要求完整交付时，仍按实际影响裁剪阶段。
 
+单对象跨层任务使用 [单对象贯通 Skill](../implementing-ava-cloud-business-object/SKILL.md) 的纵向地图；本 Skill 只在多对象流程、事务、环境或完整交付需要统一协调时管理整体契约。已有对象地图直接纳入契约，不重新收集一套相同事实。
+
 读取目标项目的 `AGENTS.md` 和版本控制状态，再按 [交付契约与阶段门禁](references/delivery-contract.md) 建立本轮契约。至少明确业务目标、范围、可观察验收条件、受影响层、目标模块和现有改动。已有会话事实直接复用；续做时只更新需求、文件或环境发生变化的部分。
 
 只有缺失信息会改变业务模型、目标模块、数据库目标、报表输入或最终判定时才询问用户。交付契约中已确认的模块简称、路径和模型事实可直接交给后续 Skill，不要求后续阶段重复询问。
@@ -56,7 +58,7 @@ description: Use when 需要交付跨业务模型、前后端或数据库的 AVA
 1. 新对象、新模型、字段、索引、映射或关系变化，以及 Excel 转换模型的校验修正，使用 `generating-ava-cloud-business-objects`。
 2. 已确认模型需要投影为 Java 或 TypeScript 骨架时，使用 `generating-ava-cloud-code`。已有代码的少量字段或局部成员变化，可以按现有同类实现直接同步；新对象、复杂集合、用户明确要求生成或项目要求生成时再生成候选。
 3. 使用 `ava-cloud-plus-backend-development` 完成受影响的 Java 后端；使用 `ava-cloud-plus-frontend-development` 完成受影响的 TypeScript PC 前端。两者按实际契约依赖排序。
-4. 需求包含 Crystal RPT/RptToXml 迁移时，使用 `converting-crystal-reports-to-jasper` 形成独立旁路产物；它不阻塞无关业务模块开发。
+4. 需求包含 Crystal RPT/RptToXml 迁移且独立插件 `crystal-reports-to-jasper` 已可用时，使用其 `converting-crystal-reports-to-jasper` Skill。它通过 JRXML、脱敏转换说明和验证结果交接，不读取另一插件的磁盘路径。能力不可用时标记报表待交接，继续无关业务模块；已有报表结果可直接消费。必要报表未完成时整体不能判完整通过。
 5. 汇总各实现阶段的静态检查、测试和构建结果，形成构建门禁。失败时返回产物所属阶段修复。
 6. 模型、兼容 SQL 或初始化内容变化时，使用 `evolving-ava-cloud-plus-database`。目标环境和范围未明确授权时只规划，不连接数据库。
 7. 所有可执行阶段完成后，使用 `verifying-ava-cloud-plus-feature` 对照原始契约进行一次最终验收。

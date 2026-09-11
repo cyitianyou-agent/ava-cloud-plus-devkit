@@ -2,25 +2,25 @@
 
 ## 项目定位
 
-本仓库是 `ava-cloud-plus-devkit` 的源码仓库，同时也是可被 Codex 注册的 Git marketplace。仓库根目录本身构成一个 Codex 插件，集中发布 AVA Cloud+ 开发、业务对象建模和报表迁移相关 Skill。
+本仓库是可被 Codex 注册的 `ava-cloud-plus-devkit` Git marketplace。根目录只负责市场、维护与发布；`plugins/` 下分别发布 AVA Cloud+ 开发插件和独立 Crystal/Jasper 报表迁移插件。
 
 ## 目录与权威来源
 
-- `.codex-plugin/plugin.json`：插件名称、版本、作者、能力和展示信息的权威 manifest。
-- `.agents/plugins/marketplace.json`：Git marketplace 清单；当前插件源必须继续指向仓库根目录 `./`。
-- `skills/<skill-name>/SKILL.md`：每个 Skill 的入口；目录名必须与 frontmatter 的 `name` 完全一致。
-- `skills/<skill-name>/references/`：较长的规则和参考资料，仅由对应 Skill 按需读取。
-- `skills/<skill-name>/assets/`：模板和其他必须随插件分发的资源。
-- `VERSION`：当前发布版本；必须与插件 manifest 中的 `version` 一致。
+- `plugins/<plugin-name>/.codex-plugin/plugin.json`：各插件名称、版本、作者、能力和展示信息的权威 manifest。
+- `.agents/plugins/marketplace.json`：Git marketplace 清单；每个条目使用仓库内的 `./plugins/<plugin-name>` 本地相对源，不指向根目录。
+- `plugins/<plugin-name>/skills/<skill-name>/SKILL.md`：每个 Skill 的入口；目录名必须与 frontmatter 的 `name` 完全一致。
+- 各 Skill 的 `references/`：较长的规则和参考资料，仅按需读取。
+- 各 Skill 的 `assets/`：模板和其他必须随所属插件分发的资源。
+- `VERSION`：市场统一发布版本；必须与所有插件 manifest 中的 `version` 一致。
 - `CHANGELOG.md`：所有用户可见变更的版本记录。
 - `docs/`：安装、更新、维护和发布说明。
 
 ## 修改约束
 
-- Skill 必须自包含，只使用仓库内的相对路径引用，不依赖个人 profile、本机绝对路径或未随插件发布的文件。
+- 插件必须可独立分发。Skill 只引用所属插件内的相对路径；同插件的纵向路由可引用横向 Skill，不跨插件读取文件或依赖仓库根资料。外部插件协作必须是可选能力，并说明缺失时如何继续。
 - 不要把凭据、数据库连接串、服务器信息、客户数据、未脱敏报表或其他敏感内容提交到仓库。
 - 修改模板或参考资料时保持原有格式、编码和领域约束；不要顺便重排或批量格式化无关内容。
-- 新增、删除或重命名 Skill 时，同步检查插件 manifest、README、CHANGELOG 和 `scripts/validate.py` 中的数量及名称约束。
+- 新增、删除、迁移或重命名插件/Skill 时，同步检查 marketplace、各 manifest、README、CHANGELOG 和 `scripts/validate.py` 中的归属与名称约束。
 - 不添加 `.mcp.json`、`.app.json` 或相应 manifest 字段，除非该集成已经真实实现并经过验证。
 - 不手工修改 Codex 的个人 marketplace、全局配置或插件缓存来替代仓库内的正确实现。
 

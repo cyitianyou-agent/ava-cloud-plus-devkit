@@ -7,9 +7,9 @@ description: Use when converting Crystal Reports RPT or RptToXml metadata into p
 
 将 Crystal 报表语义迁移为 JasperReports Library 7.x 的 Jackson XML 格式。Skill 自带规范与模板，不依赖创建它的电脑、源码目录、Python、PowerShell、数据库连接或 Jasper 编译环境。
 
-## 开发流程位置
+## 独立使用与交接
 
-本 Skill 是完整交付中的可选旁路，不属于业务对象、代码生成、前后端和数据库主链。交付契约包含 Crystal 报表迁移时，由 `delivering-ava-cloud-plus-feature` 路由本 Skill，并把静态转换证据交给 `verifying-ava-cloud-plus-feature`；它不阻塞无关业务模块阶段。
+本 Skill 随 `crystal-reports-to-jasper` 插件独立分发，直接接受报表迁移请求，不要求 AVA Cloud+ 工程、业务对象或其他 Skill。若作为其他项目的报表分支，只通过 JRXML、脱敏问题清单和静态复查结果交接；编译、数据和版式验证由目标项目按实际环境执行。
 
 ## 选择输入
 
@@ -39,6 +39,6 @@ description: Use when converting Crystal Reports RPT or RptToXml metadata into p
 
 JRXML 文件必须是 UTF-8 纯 XML，不加 Markdown 围栏或说明文字。单文件只生成一个 `.jrxml`，问题在回复中列出；批量生成成功的 `.jrxml` 和唯一 `conversion-report.json`。默认不覆盖已有文件。完整契约见 [`references/output-contract.md`](references/output-contract.md)。规范来源说明见 [`references/source-provenance.md`](references/source-provenance.md)。
 
-阶段报告按 `status`、脱敏输入标识、JRXML 或批量报告路径、转换语义、静态复查证据、未验证项和建议进入最终验收或返回输入确认的原因组织。`status` 只使用 `completed`、`partial`、`blocked` 或 `skipped`。
+独立任务简要报告产物、静态复查与未确定项即可；需要阶段交接时按 `status`、脱敏输入标识、JRXML 或批量报告路径、转换语义、静态复查证据和未验证项组织。`status` 只使用 `completed`、`partial`、`blocked` 或 `skipped`。
 
 交付契约只要求静态转换时，JRXML 与 Report IR 对照完成即可将本阶段标记为 `completed`，同时如实列出未执行的编译、数据和版式验证。交付契约把其中任一运行验证列为必要条件而环境不可用时，本阶段为 `partial`。任何情况下都不能把“JRXML 已生成”单独写成静态或运行验收通过。
