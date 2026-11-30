@@ -7,6 +7,7 @@
 | 宿主 | 本仓入口 | 连接方式与边界 |
 | --- | --- | --- |
 | ChatGPT / OpenAI 工作区 | 根市场第三项 `ava-cr-reports` | `.app.json` 引用已有已注册应用；不附带直连 MCP，不重新注册同名应用 |
+| 仅导入 AVA CR 的工作区 | `marketplaces/ava-cr-workspace` | 只登记 AVA CR，引用同一个工作区插件目录和应用 |
 | 独立 Codex | `clients/codex-standalone/` 的独立 `.agents/plugins/marketplace.json` | Agent Plugins 1.0 清单与 HTTPS MCP，OAuth DCR；市场名 `ava-cr-codex-standalone` |
 | Claude Code | `clients/claude-code/.claude-plugin/marketplace.json` | 原生插件与 HTTP MCP；由客户端进行 OAuth 登录 |
 | WorkBuddy / CodeBuddy | `clients/workbuddy/.codebuddy-plugin/marketplace.json` | CodeBuddy 原生市场目录与远程 MCP 配置；WorkBuddy UI 接受格式仍待实机验证 |
@@ -15,6 +16,8 @@
 这里的目录是分发端产物，不等于已完成各客户端在线安装验收。WorkBuddy/Cursor 团队市场的可见性、审批与账户权限由实际宿主决定；不宣称把 Git URL 填入任意客户端就能安装。私有仓用户必须先有仓库读取权限，或由管理员获取 Release 附件并通过获准的团队分发渠道导入，不能在 URL 中嵌入访问令牌。
 
 工作区管理员注册并启用 AVA CR 应用一次，已完成注册的工作区沿用既有应用。每位成员分别完成 OAuth 登录，按自身项目权限使用应用。独立 Skill ZIP 只提供技能，服务连接由宿主配置。
+
+只需要 AVA CR 时，从工作区管理后台选择「从 GitHub 导入插件市场」。来源填写 `https://github.com/cyitianyou-agent/ava-cloud-plus-devkit`，路径填写 `marketplaces/ava-cr-workspace`，分支填写 `main`。子市场通过 `git-subdir` 跟随 `main` 上现有的工作区插件，授权导入的 GitHub 账户需要仓库读取权限。工作区之前导入的插件仍由管理员在工作区设置中管理可用范围。见 [OpenAI 导入说明](https://learn.chatgpt.com/docs/enterprise/plugin-management#configure-a-marketplace-sync)。
 
 独立 Codex 在已取得仓库副本后，可以将 `clients/codex-standalone` 作为独立市场根注册，再安装 `ava-cr-reports@ava-cr-codex-standalone`。不要以根仓库再次注册相同市场来切换连接方式。主工作区插件和独立直连版本不应在同一个宿主同时启用；已有手工 `crtools` MCP 配置时先在客户端确认并选择保留哪一项，不自动改个人配置。
 

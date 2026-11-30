@@ -1,0 +1,22 @@
+{
+  "name": "ava-cr-workspace",
+  "interface": {
+    "displayName": "AVA CR 工作区"
+  },
+  "plugins": [
+    {
+      "name": "ava-cr-reports",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/cyitianyou-agent/ava-cloud-plus-devkit.git",
+        "path": "./plugins/ava-cr-reports",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

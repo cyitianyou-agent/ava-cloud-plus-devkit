@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- 新增 `marketplaces/ava-cr-workspace` 子市场，仅导入沿用既有应用引用的 AVA CR 工作区插件。
+
 ## [0.4.0] - 2026-11-30
 
 ### Added

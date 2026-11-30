@@ -218,6 +218,23 @@ def validate(root: Path = repoDir) -> list[str]:
         unexpectedPlugins = sorted(actualPlugins.difference(expectedSkills))
         if unexpectedPlugins:
             errors.append(f"存在未登记插件目录: {', '.join(unexpectedPlugins)}")
+    # 工作区只导入此索引中的一项，并从主分支同步已有的应用绑定版。
+    workspacePath = root / "marketplaces/ava-cr-workspace/.agents/plugins/marketplace.json"
+    try:
+        workspace = loadJson(workspacePath, root)
+        entries = workspace.get("plugins")
+        expectedSource = {
+            "source": "git-subdir",
+            "url": "https://github.com/cyitianyou-agent/ava-cloud-plus-devkit.git",
+            "path": "./plugins/ava-cr-reports",
+            "ref": "main",
+        }
+        if workspace.get("name") != "ava-cr-workspace" or not isinstance(entries, list) or len(entries) != 1:
+            errors.append("AVA CR 工作区子市场必须使用独立名称且只登记一个插件")
+        elif not isinstance(entries[0], dict) or entries[0].get("name") != "ava-cr-reports" or entries[0].get("source") != expectedSource:
+            errors.append("AVA CR 工作区子市场必须引用 main 分支上的现有工作区插件")
+    except ValueError as error:
+        errors.append(str(error))
     if (root / "plugins/ava-cr-reports").exists():
         import cr_distribution
         errors.extend(cr_distribution.validateDistribution(root))

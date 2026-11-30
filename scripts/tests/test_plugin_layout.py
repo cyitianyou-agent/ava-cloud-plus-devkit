@@ -1,4 +1,5 @@
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -36,8 +37,10 @@ class PluginLayoutTests(unittest.TestCase):
                             "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
                             "category": "Developer Tools"})
         (self.root / ".agents/plugins/marketplace.json").write_text(json.dumps({"name": "ava-cloud-plus-devkit", "plugins": entries}), encoding="utf-8")
+        workspacePath = Path("marketplaces/ava-cr-workspace/.agents/plugins/marketplace.json")
+        (self.root / workspacePath).parent.mkdir(parents=True)
+        shutil.copyfile(Path(__file__).resolve().parents[2] / workspacePath, self.root / workspacePath)
         # 第三插件由虚构交接包导入，验证生产相同的来源和宿主一致性门禁。
-        import shutil
         shutil.rmtree(self.root / "plugins/ava-cr-reports")
         cr_distribution.importSource(self.root, createSource(self.root))
 
@@ -81,6 +84,19 @@ class PluginLayoutTests(unittest.TestCase):
         self.assertTrue(any("重复" in error for error in errors))
         self.assertTrue(any("source" in error for error in errors))
         self.assertTrue(any("缺少插件" in error for error in errors))
+
+    def test_workspace_market_rejects_extra_plugin_or_standalone_source(self):
+        path = self.root / "marketplaces/ava-cr-workspace/.agents/plugins/marketplace.json"
+        original = path.read_bytes()
+        for case in ("extra", "standalone"):
+            with self.subTest(case=case):
+                market = json.loads(original)
+                if case == "extra":
+                    market["plugins"].append({"name": "ava-cloud-plus-devkit"})
+                else:
+                    market["plugins"][0]["source"]["path"] = "./clients/codex-standalone/plugins/ava-cr-reports"
+                path.write_text(json.dumps(market), encoding="utf-8")
+                self.assertTrue(any("工作区子市场" in error for error in validate.validate(self.root)))
 
     def test_cross_plugin_link_rejected_even_when_target_exists(self):
         # 必须区分缺文件与越界：这里被引用的另一个插件文件确实存在。
