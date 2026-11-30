@@ -6,6 +6,7 @@ import zipfile
 from pathlib import Path
 
 import validate
+from cr_distribution import clientIndexes
 
 
 repoDir = Path(__file__).resolve().parent.parent
@@ -20,9 +21,8 @@ def package(root: Path, output: Path) -> None:
     for plugin in sorted((root / "plugins").iterdir()):
         if plugin.is_dir():
             bundles[f"{plugin.name}-{version}.zip"] = plugin
-    for client in sorted((root / "clients").iterdir()):
-        if client.is_dir():
-            bundles[f"ava-cr-reports-{client.name}-{version}.zip"] = client
+    for host in clientIndexes:
+        bundles[f"ava-cr-reports-{host}-{version}.zip"] = root / "clients" / host
     bundles[f"ava-cr-reports-skill-{version}.zip"] = root / "plugins/ava-cr-reports/skills"
     # 输出目录只接受不存在或空目录，避免把旧版本混入 Release 附件。
     if output.exists() and any(output.iterdir()):

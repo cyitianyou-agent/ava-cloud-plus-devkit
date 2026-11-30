@@ -6,25 +6,21 @@
 
 | 宿主 | 本仓入口 | 连接方式与边界 |
 | --- | --- | --- |
-| ChatGPT / OpenAI 工作区 | 根市场第三项 `ava-cr-reports` | `.app.json` 引用已有已注册应用；不附带直连 MCP，不重新注册同名应用 |
-| 独立 Codex | `clients/codex-standalone/` 的独立 `.agents/plugins/marketplace.json` | Agent Plugins 1.0 清单与 HTTPS MCP，OAuth DCR；市场名 `ava-cr-codex-standalone` |
+| ChatGPT 网页 | OpenAI 插件目录，待公开审核通过后安装 | With MCP 的送审包与说明由 crtools 维护 |
+| Codex 市场 | 根 `.agents/plugins/marketplace.json` 第三项 `ava-cr-reports` | 标准 Agent Plugins 1.0 根清单、HTTPS MCP 与 OAuth |
 | Claude Code | `clients/claude-code/.claude-plugin/marketplace.json` | 原生插件与 HTTP MCP；由客户端进行 OAuth 登录 |
 | WorkBuddy / CodeBuddy | `clients/workbuddy/.codebuddy-plugin/marketplace.json` | CodeBuddy 原生市场目录与远程 MCP 配置；WorkBuddy UI 接受格式仍待实机验证 |
 | Cursor | `clients/cursor/.cursor-plugin/marketplace.json` | 原生市场索引指向 Agent Plugins 1.0 插件目录；按团队/私有插件导入流程使用 |
 
 这里的目录是分发端产物，不等于已完成各客户端在线安装验收。WorkBuddy/Cursor 团队市场的可见性、审批与账户权限由实际宿主决定；不宣称把 Git URL 填入任意客户端就能安装。私有仓用户必须先有仓库读取权限，或由管理员获取 Release 附件并通过获准的团队分发渠道导入，不能在 URL 中嵌入访问令牌。
 
-工作区用户在允许的应用管理入口中使用现有 AVA CR 应用，再启用本 Skill；管理员的应用授权及项目权限仍然生效。Skill ZIP 本身不创建应用、不处理 OAuth 登录，也不赋予平台权限。
-
-独立 Codex 在已取得仓库副本后，可以将 `clients/codex-standalone` 作为独立市场根注册，再安装 `ava-cr-reports@ava-cr-codex-standalone`。不要以根仓库再次注册相同市场来切换连接方式。主工作区插件和独立直连版本不应在同一个宿主同时启用；已有手工 `crtools` MCP 配置时先在客户端确认并选择保留哪一项，不自动改个人配置。
+Codex 使用根市场中的 `ava-cr-reports@ava-cloud-plus-devkit`。原先使用 `ava-cr-codex-standalone` 或手工配置 `crtools` MCP 的用户，可先停用旧入口再启用根市场插件，避免重复连接。各客户端的安装与 OAuth 仍需实测。GitHub 市场入口适用于支持该清单的 Codex 客户端，ChatGPT 网页走 OpenAI 插件目录。
 
 Claude Code、Cursor 与 CodeBuddy 的 Git 根发现入口分别为根 `.claude-plugin/marketplace.json`、`.cursor-plugin/marketplace.json` 和 `.codebuddy-plugin/marketplace.json`，只指向自己的客户端插件目录。各客户端 ZIP 同时包含相应原生索引，路径相对 ZIP 解压后的根。WorkBuddy UI 与 CodeBuddy 的兼容性尚待实机验证，不宣称二者完全等价。
 
-独立 Codex 没有依赖 Git URL 子目录发现：先下载对应 Release ZIP 解压，或 clone 本仓，再注册本地 `clients/codex-standalone`。更新该入口需更新克隆或替换本地 ZIP 后重装；不能用 `marketplace upgrade` 宣称自动刷新本地来源。具体 UI 与 OAuth 能力仍需在所用客户端版本验证。
-
 ## 来源与导入
 
-主仓交接格式为 `formatVersion=1`。`source-manifest.json` 记录完整 `sourceCommit`、`platformVersion`、`skillVersion`、`catalogRevision`、`toolInputsSha256`，以及除清单自身外全部文件的路径、大小和 SHA-256。只接收 `skills/ava-cr-reports/` 与约定的五个 `templates/<host>/` 内容。
+主仓交接格式为 `formatVersion=1`。`source-manifest.json` 记录完整 `sourceCommit`、`platformVersion`、`skillVersion`、`catalogRevision`、`toolInputsSha256`，以及除清单自身外全部文件的路径、大小和 SHA-256。接收 `skills/ava-cr-reports/` 与四份模板。`templates/codex-standalone/` 生成根市场主包，其余三份生成各自的客户端目录。
 
 在本仓根运行：
 
@@ -42,7 +38,7 @@ python scripts/cr_distribution.py <crtools生成的本地来源目录>
 
 根 `VERSION` 是插件和宿主清单版本的唯一权威。导入时只在已知 JSON 清单的顶层 `version` 字段替换 `__MARKETPLACE_VERSION__`；其他位置出现占位符会报错。主仓平台版、Skill 版和工具目录摘要保留为来源信息，不用平台构建号给市场升版。
 
-准备发布时使用现有 `bump_version.py` 同步三个插件、四个独立客户端目录及其 provenance；不直接替换 Skill 内来源版本信息。然后运行：
+准备发布时使用 `bump_version.py` 同步三个插件、三个独立客户端目录及其 provenance。Skill 内的版本用于追溯来源。然后运行：
 
 ```powershell
 python scripts/validate.py
@@ -50,10 +46,10 @@ python -m unittest discover -s scripts/tests
 python scripts/package_release.py --output dist/release
 ```
 
-输出目录必须不存在或为空，避免旧包混入新 Release。产物包括三个主插件 ZIP、四个独立客户端 ZIP、独立 `ava-cr-reports-skill-<版本>.zip`、来源 provenance JSON 与 `SHA256SUMS`。ZIP 保留隐藏清单，固定顺序和时间戳；Shell 脚本保留可执行权限。独立 Skill ZIP 根包含 `ava-cr-reports/`，适合只导入技能的宿主，其服务连接需独立配置。
+输出目录必须不存在或为空，避免旧包混入新 Release。产物包括三个主插件 ZIP、三个独立客户端 ZIP、独立 `ava-cr-reports-skill-<版本>.zip`、来源 provenance JSON 与 `SHA256SUMS`。ZIP 保留隐藏清单，固定顺序和时间戳。Shell 脚本保留可执行权限。独立 Skill ZIP 根包含 `ava-cr-reports/`，适合只导入技能的宿主，其服务连接需独立配置。
 
 AVA CR 报表助手首次纳入市场的版本为 `0.4.0`。Release 工作流在版本标签推送时校验、测试、打包并上传附件。本地包可用于发布前验收。
 
 ## 验证的边界
 
-静态校验确认来源、版本、模板、应用引用和直连配置一致；它不能证明 OAuth 登录、真实 RPT 编辑、数据库查询或每个客户端的安装成功。主仓随 Skill 分发的验收说明与 `skill-version.json` 保留其原有范围，客户端验收应逐项记录真实结果，不以 ZIP 构建成功代替在线验证。
+静态校验覆盖来源摘要、版本、模板与远程 MCP 配置。客户端安装、OAuth 登录、真实 RPT 编辑及数据库查询需要在线验收。主仓随 Skill 分发的验收说明与 `skill-version.json` 记录已有验证范围。

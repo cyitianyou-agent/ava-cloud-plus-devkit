@@ -49,7 +49,8 @@ class PluginLayoutTests(unittest.TestCase):
         bump_version.bumpVersion(self.root, "0.3.0")
         self.assertEqual((self.root / "VERSION").read_text(encoding="utf-8").strip(), "0.3.0")
         for name in validate.expectedSkills:
-            manifest = json.loads((self.root / "plugins" / name / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
+            manifestName = "plugin.json" if name == "ava-cr-reports" else ".codex-plugin/plugin.json"
+            manifest = json.loads((self.root / "plugins" / name / manifestName).read_text(encoding="utf-8"))
             self.assertEqual(manifest["version"], "0.3.0")
         self.assertEqual(validate.validate(self.root), [])
 
@@ -62,12 +63,12 @@ class PluginLayoutTests(unittest.TestCase):
         self.assertEqual({path.name: path.read_bytes() for path in first.iterdir()},
                          {path.name: path.read_bytes() for path in second.iterdir()})
         with zipfile.ZipFile(first / "ava-cr-reports-0.2.0.zip") as archive:
-            self.assertIn(".app.json", archive.namelist())
-            self.assertIn(".codex-plugin/plugin.json", archive.namelist())
+            self.assertIn("plugin.json", archive.namelist())
+            self.assertIn("mcp.json", archive.namelist())
+            self.assertNotIn(".app.json", archive.namelist())
+            self.assertNotIn(".codex-plugin/plugin.json", archive.namelist())
             self.assertNotIn(".mcp.json", archive.namelist())
-        with zipfile.ZipFile(first / "ava-cr-reports-codex-standalone-0.2.0.zip") as archive:
-            self.assertIn(".agents/plugins/marketplace.json", archive.namelist())
-            self.assertIn("plugins/ava-cr-reports/mcp.json", archive.namelist())
+        self.assertFalse((first / "ava-cr-reports-codex-standalone-0.2.0.zip").exists())
         with self.assertRaises(ValueError):
             package_release.package(self.root, first)
 

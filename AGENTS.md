@@ -6,7 +6,7 @@
 
 ## 目录与权威来源
 
-- `plugins/<plugin-name>/.codex-plugin/plugin.json`：各插件名称、版本、作者、能力和展示信息的权威 manifest。
+- Cloud+ 和 Crystal/Jasper 使用 `plugins/<plugin-name>/.codex-plugin/plugin.json`。AVA CR 使用由来源同步生成的标准 `plugins/ava-cr-reports/plugin.json`。
 - `.agents/plugins/marketplace.json`：Git marketplace 清单；每个条目使用仓库内的 `./plugins/<plugin-name>` 本地相对源，不指向根目录。
 - `plugins/<plugin-name>/skills/<skill-name>/SKILL.md`：每个 Skill 的入口；目录名必须与 frontmatter 的 `name` 完全一致。
 - 各 Skill 的 `references/`：较长的规则和参考资料，仅按需读取。
@@ -15,7 +15,7 @@
 - `CHANGELOG.md`：所有用户可见变更的版本记录。
 - `docs/`：安装、更新、维护和发布说明。
 - `sources/ava-cr-reports/`：可信 crtools 交接目录的内容与 provenance；禁止手改受管源文件及渲染结果，使用目录同步脚本更新。
-- `clients/<host>/`：AVA CR 独立客户端产物与各自索引；根工作区市场不登记这些直连变体。
+- `clients/<host>/`：Claude Code、WorkBuddy 和 Cursor 的 AVA CR 产物与各自索引。Codex 使用根市场第三项。
 
 ## 修改约束
 
