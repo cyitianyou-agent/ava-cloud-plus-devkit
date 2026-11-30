@@ -25,6 +25,7 @@ expectedSkills = {
         "implementing-ava-cloud-business-object",
     },
     "crystal-reports-to-jasper": {"converting-crystal-reports-to-jasper"},
+    "ava-cr-reports": {"ava-cr-reports"},
 }
 
 
@@ -158,7 +159,7 @@ def validate(root: Path = repoDir) -> list[str]:
         errors.append("marketplace name 必须是 ava-cloud-plus-devkit")
     plugins = marketplace.get("plugins")
     if not isinstance(plugins, list) or len(plugins) != len(expectedSkills):
-        errors.append("marketplace 必须且只能声明两个插件")
+        errors.append("marketplace 插件数量与已登记插件不一致")
         plugins = plugins if isinstance(plugins, list) else []
     savedVersion = versionPath.read_text(encoding="utf-8").strip() if versionPath.exists() else ""
     if not versionPattern.fullmatch(savedVersion):
@@ -217,6 +218,9 @@ def validate(root: Path = repoDir) -> list[str]:
         unexpectedPlugins = sorted(actualPlugins.difference(expectedSkills))
         if unexpectedPlugins:
             errors.append(f"存在未登记插件目录: {', '.join(unexpectedPlugins)}")
+    if (root / "plugins/ava-cr-reports").exists():
+        import cr_distribution
+        errors.extend(cr_distribution.validateDistribution(root))
     return errors
 
 

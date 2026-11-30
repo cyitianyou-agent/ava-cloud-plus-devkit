@@ -1,0 +1,310 @@
+#!/usr/bin/env python3
+"""导入可核验的 CR 源包，并从同一来源生成各宿主的独立分发目录。"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import stat
+import zipfile
+from pathlib import Path, PurePosixPath
+
+
+repoDir = Path(__file__).resolve().parent.parent
+hosts = ("openai-workspace", "codex-standalone", "claude-code", "workbuddy", "cursor")
+sourceDir = Path("sources/ava-cr-reports")
+token = "__MARKETPLACE_VERSION__"
+versionFields = {
+    ".codex-plugin/plugin.json": ("version",),
+    ".claude-plugin/plugin.json": ("version",),
+    ".workbuddy-plugin/plugin.json": ("version",),
+    ".cursor-plugin/plugin.json": ("version",),
+    "package.json": ("version",),
+    "plugin.json": ("version",),
+}
+
+
+def encodeJson(value: object) -> bytes:
+    return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def safePath(value: str) -> str:
+    """拒绝 Windows 特殊路径、大小写碰撞的基础单位及 ZIP 路径穿越。"""
+    if not isinstance(value, str) or not value or any(char in value for char in '\\:<>"|?*') or any(ord(char) < 32 for char in value):
+        raise ValueError(f"不安全路径: {value!r}")
+    parts = value.split("/")
+    reserved = {"CON", "PRN", "AUX", "NUL"}
+    reserved.update(f"COM{index}" for index in range(1, 10))
+    reserved.update(f"LPT{index}" for index in range(1, 10))
+    if any(part in {"", ".", ".."} or part.endswith((".", " "))
+           or part.split(".")[0].upper() in reserved for part in parts):
+        raise ValueError(f"不安全路径: {value}")
+    if PurePosixPath(value).is_absolute():
+        raise ValueError(f"绝对路径: {value}")
+    return value
+
+
+def verifySource(manifest: dict, files: dict[str, bytes]) -> None:
+    """内容摘要不能证明发布者身份；导入者仍需从可信主仓取得源包。"""
+    if not isinstance(manifest, dict) or manifest.get("formatVersion") != 1 or manifest.get("name") != "ava-cr-reports":
+        raise ValueError("不支持的来源清单")
+    for key in ("sourceCommit", "platformVersion", "skillVersion", "catalogRevision", "toolInputsSha256"):
+        if not isinstance(manifest.get(key), str) or not manifest[key].strip():
+            raise ValueError(f"来源缺少 {key}")
+    if not re.fullmatch(r"[a-fA-F0-9]{40,64}", manifest["sourceCommit"]):
+        raise ValueError("sourceCommit 必须是完整提交摘要")
+    if not re.fullmatch(r"[a-fA-F0-9]{64}", manifest["toolInputsSha256"]):
+        raise ValueError("toolInputsSha256 无效")
+    rows = manifest.get("files")
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("来源 files 必须非空")
+    declared = {}
+    seen = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("来源文件条目无效")
+        path = safePath(row.get("path"))
+        if path.casefold() in seen or path == "source-manifest.json":
+            raise ValueError(f"来源文件重复或清单自引用: {path}")
+        seen.add(path.casefold())
+        declared[path] = row
+    if set(declared) != set(files):
+        raise ValueError("ZIP 文件与来源清单不完全一致")
+    for path, data in files.items():
+        row = declared[path]
+        if type(row.get("size")) is not int or row["size"] != len(data) or row.get("sha256") != digest(data):
+            raise ValueError(f"来源内容摘要不符: {path}")
+        if path.endswith(".sh") and b"\r" in data:
+            raise ValueError(f"Shell 脚本必须保持 LF: {path}")
+        if not (path.startswith("skills/ava-cr-reports/") or any(path.startswith(f"templates/{host}/") for host in hosts)):
+            raise ValueError(f"来源包含未约定目录: {path}")
+        if any(parent.as_posix().casefold() in seen for parent in PurePosixPath(path).parents if parent.as_posix() != "."):
+            raise ValueError(f"来源文件与目录路径冲突: {path}")
+    if "skills/ava-cr-reports/SKILL.md" not in files:
+        raise ValueError("缺少 ava-cr-reports Skill")
+    for host in hosts:
+        if not any(path.startswith(f"templates/{host}/") for path in files):
+            raise ValueError(f"缺少宿主模板: {host}")
+
+
+def readArchive(path: Path) -> tuple[dict, dict[str, bytes]]:
+    """先在内存完整校验，不调用 extractall，不在校验失败时写目标文件。"""
+    files = {}
+    seen = set()
+    total = 0
+    with zipfile.ZipFile(path) as archive:
+        if len(archive.infolist()) > 10000:
+            raise ValueError("ZIP 文件数量过大")
+        for info in archive.infolist():
+            name = info.filename.rstrip("/") if info.is_dir() else info.filename
+            safePath(name)
+            if name.casefold() in seen:
+                raise ValueError(f"ZIP 大小写重复路径: {name}")
+            seen.add(name.casefold())
+            mode = info.external_attr >> 16
+            if stat.S_ISLNK(mode) or (stat.S_IFMT(mode) not in (0, stat.S_IFREG, stat.S_IFDIR)):
+                raise ValueError(f"ZIP 不允许链接或特殊文件: {name}")
+            if info.is_dir():
+                continue
+            total += info.file_size
+            if total > 64 * 1024 * 1024 or info.file_size > 16 * 1024 * 1024:
+                raise ValueError("ZIP 解压大小超限")
+            files[name] = archive.read(info)
+    try:
+        manifest = json.loads(files.pop("source-manifest.json"))
+    except (KeyError, json.JSONDecodeError) as error:
+        raise ValueError("缺少或无效 source-manifest.json") from error
+    verifySource(manifest, files)
+    return manifest, files
+
+
+def render(root: Path, files: dict[str, bytes], version: str) -> dict[Path, bytes]:
+    if not re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)", version):
+        raise ValueError("市场版本无效")
+    output = {}
+    skillFiles = {path: data for path, data in files.items() if path.startswith("skills/")}
+    for host in hosts:
+        base = Path("plugins/ava-cr-reports") if host == "openai-workspace" else Path("clients") / host / "plugins/ava-cr-reports"
+        prefix = f"templates/{host}/"
+        content = {path[len(prefix):]: data for path, data in files.items() if path.startswith(prefix)}
+        for path, data in skillFiles.items():
+            if path in content and content[path] != data:
+                raise ValueError(f"模板与公共 Skill 冲突: {host}/{path}")
+            content[path] = data
+        for path, data in content.items():
+            # 只允许已知 JSON 的明确版本字段替换；文本中的标记不作全局替换。
+            if path in versionFields:
+                value = json.loads(data)
+                for field in versionFields[path]:
+                    if value.get(field) != token:
+                        raise ValueError(f"模板版本必须为占位符: {host}/{path}/{field}")
+                    value[field] = version
+                data = encodeJson(value)
+            if token.encode() in data:
+                raise ValueError(f"未受支持的版本占位符: {host}/{path}")
+            output[base / safePath(path)] = data
+        if host == "openai-workspace" and ".codex-plugin/plugin.json" not in content:
+            raise ValueError("缺少工作区 Codex manifest")
+        if host == "openai-workspace":
+            if ".app.json" not in content or any(path in content for path in (".mcp.json", "mcp.json")) or "mcpServers" in json.loads(content[".codex-plugin/plugin.json"]):
+                raise ValueError("工作区模板必须使用已注册 app，不允许重复远程 MCP")
+            app = json.loads(content[".app.json"]).get("apps", {}).get("crtools", {})
+            if not re.fullmatch(r"asdk_app_[a-zA-Z0-9]+", app.get("id", "")):
+                raise ValueError("工作区必须绑定已核对的真实应用 ID")
+        else:
+            mcpFiles = [name for name in (".mcp.json", "mcp.json") if name in content]
+            if ".app.json" in content or len(mcpFiles) != 1:
+                raise ValueError(f"独立宿主必须仅提供远程 MCP: {host}")
+            config = json.loads(content[mcpFiles[0]])
+            servers = config.get("mcpServers")
+            if not isinstance(servers, dict) or not servers:
+                raise ValueError(f"MCP 配置无服务器: {host}")
+            for server in servers.values():
+                if not isinstance(server, dict) or not isinstance(server.get("url"), str) or not server["url"].startswith("https://"):
+                    raise ValueError(f"仅允许远程 HTTPS MCP: {host}")
+                if any(key in server for key in ("command", "args", "env", "headers")):
+                    raise ValueError(f"不分发本地进程或静态凭据: {host}")
+        if host != "openai-workspace":
+            # 每个客户端使用自己的市场根，主工作区索引永远不暴露 standalone。
+            market = {"name": f"ava-cr-{host}", "plugins": [{"name": "ava-cr-reports", "source": "./plugins/ava-cr-reports"}]}
+            if host == "codex-standalone":
+                market["plugins"][0]["source"] = {"source": "local", "path": "./plugins/ava-cr-reports"}
+                market["plugins"][0]["policy"] = {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}
+                market["plugins"][0]["category"] = "Developer Tools"
+                index = ".agents/plugins/marketplace.json"
+            elif host == "claude-code":
+                market["owner"] = {"name": "AVA"}
+                index = ".claude-plugin/marketplace.json"
+            elif host == "workbuddy":
+                market["owner"] = {"name": "AVA"}
+                index = ".codebuddy-plugin/marketplace.json"
+            else:
+                market["owner"] = {"name": "AVA"}
+                index = ".cursor-plugin/marketplace.json"
+            output[Path("clients") / host / index] = encodeJson(market)
+            if host != "codex-standalone":
+                # Git 根发现入口指向宿主专属目录；客户端 ZIP 使用自己的相对根。
+                rootMarket = json.loads(json.dumps(market))
+                rootMarket["plugins"][0]["source"] = f"./clients/{host}/plugins/ava-cr-reports"
+                output[Path(index)] = encodeJson(rootMarket)
+    return output
+
+
+def writeFiles(root: Path, output: dict[Path, bytes], previous: set[str]) -> None:
+    """仅删除上次导入登记的旧文件；任何人工修改或符号链接应先由维护者处理。"""
+    checkPaths = set(output).union(Path(name) for name in previous)
+    for path in checkPaths:
+        current = root
+        for part in path.parts:
+            current = current / part
+            if current.is_symlink():
+                raise ValueError(f"目标路径包含符号链接: {current}")
+    for name in previous.difference(path.as_posix() for path in output):
+        target = root / safePath(name)
+        if target.is_symlink():
+            raise ValueError(f"旧目标路径为符号链接: {name}")
+    for path, data in output.items():
+        target = root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    for name in previous.difference(path.as_posix() for path in output):
+        (root / safePath(name)).unlink(missing_ok=True)
+
+
+def importSource(root: Path, archivePath: Path) -> None:
+    manifest, files = readArchive(archivePath)
+    version = (root / "VERSION").read_text(encoding="utf-8").strip()
+    output = render(root, files, version)
+    output.update({sourceDir / path: data for path, data in files.items()})
+    output[sourceDir / "source-manifest.json"] = encodeJson(manifest)
+    provenancePath = root / sourceDir / "provenance.json"
+    previous = {}
+    if provenancePath.exists():
+        previous = json.loads(provenancePath.read_text(encoding="utf-8"))["managedFiles"]
+        for name, sha in previous.items():
+            roots = ("sources/ava-cr-reports/", "plugins/ava-cr-reports/", "clients/")
+            indexes = (".claude-plugin/marketplace.json", ".codebuddy-plugin/marketplace.json", ".cursor-plugin/marketplace.json")
+            if not name.startswith(roots) and name not in indexes:
+                raise ValueError(f"provenance 受管路径越界: {name}")
+            target = root / safePath(name)
+            if not target.is_file() or digest(target.read_bytes()) != sha:
+                raise ValueError(f"受管文件已被人工修改，请先审阅: {name}")
+    for path in output:
+        target = root / path
+        if target.exists() and path.as_posix() not in previous:
+            raise ValueError(f"不覆盖未登记文件: {path}")
+    provenance = {
+        "sourceZipSha256": digest(archivePath.read_bytes()),
+        "source": manifest,
+        "managedFiles": {path.as_posix(): digest(data) for path, data in sorted(output.items())},
+    }
+    output[sourceDir / "provenance.json"] = encodeJson(provenance)
+    writeFiles(root, output, set(previous))
+
+
+def validateDistribution(root: Path) -> list[str]:
+    provenancePath = root / sourceDir / "provenance.json"
+    if not provenancePath.exists():
+        return ["缺少 CR 来源 provenance，先导入可信交接包"]
+    try:
+        provenance = json.loads(provenancePath.read_text(encoding="utf-8"))
+        if not re.fullmatch(r"[a-f0-9]{64}", provenance.get("sourceZipSha256", "")):
+            raise ValueError("源 ZIP 摘要无效")
+        manifest = provenance["source"]
+        files = {row["path"]: (root / sourceDir / safePath(row["path"])).read_bytes() for row in manifest["files"]}
+        verifySource(manifest, files)
+        version = (root / "VERSION").read_text(encoding="utf-8").strip()
+        expected = render(root, files, version)
+        errors = []
+        for folder in (root / sourceDir, root / "plugins/ava-cr-reports", root / "clients"):
+            if folder.is_symlink() or any(path.is_symlink() for path in folder.rglob("*")):
+                errors.append(f"分发目录不允许符号链接: {folder}")
+        for path, data in expected.items():
+            target = root / path
+            if not target.is_file() or target.read_bytes() != data:
+                errors.append(f"CR 产物与来源/市场版本不一致: {path}")
+        for name, sha in provenance["managedFiles"].items():
+            target = root / safePath(name)
+            if not target.is_file() or digest(target.read_bytes()) != sha:
+                errors.append(f"CR provenance 内容漂移: {name}")
+        for host in hosts:
+            base = Path("plugins/ava-cr-reports") if host == "openai-workspace" else Path("clients") / host / "plugins/ava-cr-reports"
+            actual = {path.relative_to(root) for path in (root / base).rglob("*") if path.is_file()}
+            if actual != {path for path in expected if path.is_relative_to(base)}:
+                errors.append(f"CR 宿主存在未登记文件: {host}")
+        return errors
+    except (ValueError, KeyError, TypeError, OSError) as error:
+        return [f"CR 分发校验失败: {error}"]
+
+
+def versionOutputs(root: Path, version: str) -> dict[Path, bytes]:
+    """供统一版本脚本在写前生成新宿主产物及更新后的摘要，不改变源模板。"""
+    provenancePath = sourceDir / "provenance.json"
+    provenance = json.loads((root / provenancePath).read_text(encoding="utf-8"))
+    files = {row["path"]: (root / sourceDir / row["path"]).read_bytes() for row in provenance["source"]["files"]}
+    output = render(root, files, version)
+    for path, data in output.items():
+        provenance["managedFiles"][path.as_posix()] = digest(data)
+    output[provenancePath] = encodeJson(provenance)
+    return output
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("--sha256", help="从可信交接渠道取得的源 ZIP SHA-256")
+    args = parser.parse_args()
+    if args.sha256 and digest(args.archive.read_bytes()) != args.sha256.lower():
+        parser.error("ZIP 与预期 SHA-256 不一致")
+    importSource(repoDir, args.archive)
+    print("Imported verified ava-cr-reports source; review git diff before committing.")
+
+
+if __name__ == "__main__":
+    main()

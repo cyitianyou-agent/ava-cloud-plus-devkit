@@ -7,6 +7,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parents[1]))
 import bump_version
 import validate
+import cr_distribution
+import package_release
+from cr_fixture import createArchive
 
 
 class PluginLayoutTests(unittest.TestCase):
@@ -33,6 +36,10 @@ class PluginLayoutTests(unittest.TestCase):
                             "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
                             "category": "Developer Tools"})
         (self.root / ".agents/plugins/marketplace.json").write_text(json.dumps({"name": "ava-cloud-plus-devkit", "plugins": entries}), encoding="utf-8")
+        # 第三插件由虚构交接包导入，验证生产相同的来源和宿主一致性门禁。
+        import shutil
+        shutil.rmtree(self.root / "plugins/ava-cr-reports")
+        cr_distribution.importSource(self.root, createArchive(self.root))
 
     def tearDown(self):
         self.tempDir.cleanup()
@@ -44,6 +51,25 @@ class PluginLayoutTests(unittest.TestCase):
         for name in validate.expectedSkills:
             manifest = json.loads((self.root / "plugins" / name / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["version"], "0.3.0")
+        self.assertEqual(validate.validate(self.root), [])
+
+    def test_release_is_reproducible_and_keeps_hidden_manifests(self):
+        import zipfile
+        first = self.root / "dist/first"
+        second = self.root / "dist/second"
+        package_release.package(self.root, first)
+        package_release.package(self.root, second)
+        self.assertEqual({path.name: path.read_bytes() for path in first.iterdir()},
+                         {path.name: path.read_bytes() for path in second.iterdir()})
+        with zipfile.ZipFile(first / "ava-cr-reports-0.2.0.zip") as archive:
+            self.assertIn(".app.json", archive.namelist())
+            self.assertIn(".codex-plugin/plugin.json", archive.namelist())
+            self.assertNotIn(".mcp.json", archive.namelist())
+        with zipfile.ZipFile(first / "ava-cr-reports-codex-standalone-0.2.0.zip") as archive:
+            self.assertIn(".agents/plugins/marketplace.json", archive.namelist())
+            self.assertIn("plugins/ava-cr-reports/mcp.json", archive.namelist())
+        with self.assertRaises(ValueError):
+            package_release.package(self.root, first)
 
     def test_wrong_path_duplicate_and_missing_entry_rejected(self):
         marketplacePath = self.root / ".agents/plugins/marketplace.json"

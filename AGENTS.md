@@ -2,7 +2,7 @@
 
 ## 项目定位
 
-本仓库是可被 Codex 注册的 `ava-cloud-plus-devkit` Git marketplace。根目录只负责市场、维护与发布；`plugins/` 下分别发布 AVA Cloud+ 开发插件和独立 Crystal/Jasper 报表迁移插件。
+本仓库是可被 Codex 注册的 `ava-cloud-plus-devkit` Git marketplace。根目录只负责市场、维护与发布；`plugins/` 下分别发布 Cloud+、Crystal/Jasper 迁移及 AVA CR 报表助手三个独立插件。
 
 ## 目录与权威来源
 
@@ -14,6 +14,8 @@
 - `VERSION`：市场统一发布版本；必须与所有插件 manifest 中的 `version` 一致。
 - `CHANGELOG.md`：所有用户可见变更的版本记录。
 - `docs/`：安装、更新、维护和发布说明。
+- `sources/ava-cr-reports/`：可信 crtools 交接包与 provenance；禁止手改受管源文件及渲染结果，使用导入器更新。
+- `clients/<host>/`：AVA CR 独立客户端产物与各自索引；根工作区市场不登记这些直连变体。
 
 ## 修改约束
 

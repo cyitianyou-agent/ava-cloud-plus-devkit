@@ -7,3 +7,11 @@
 *.ps1 text eol=crlf
 *.xml text eol=lf
 *.jrxml text eol=lf
+
+# CR 交接包及渲染结果按字节核验，不受各平台 core.autocrlf 影响。
+sources/ava-cr-reports/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+plugins/ava-cr-reports/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+clients/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+.claude-plugin/marketplace.json -text
+.codebuddy-plugin/marketplace.json -text
+.cursor-plugin/marketplace.json -text

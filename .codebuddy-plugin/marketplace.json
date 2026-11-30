@@ -1,0 +1,12 @@
+{
+  "name": "ava-cr-workbuddy",
+  "plugins": [
+    {
+      "name": "ava-cr-reports",
+      "source": "./clients/workbuddy/plugins/ava-cr-reports"
+    }
+  ],
+  "owner": {
+    "name": "AVA"
+  }
+}

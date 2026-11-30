@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "crtools": {
+      "type": "http",
+      "url": "https://app.avacloud.com.cn/crtools/mcp"
+    }
+  }
+}

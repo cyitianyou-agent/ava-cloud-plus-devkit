@@ -1,0 +1,265 @@
+{
+  "skillVersion": "1.0.6",
+  "files": [
+    {
+      "path": "examples/business-cases.md",
+      "size": 1708,
+      "sha256": "b2c0df6e602c868db73da85f287c4415261382332d3e9409d7f692d5c91a84a8"
+    },
+    {
+      "path": "examples/command-edit.json",
+      "size": 623,
+      "sha256": "524c7a544e39366a481957cc75502072719ca1168d3a1e0df13ce5062679162b"
+    },
+    {
+      "path": "examples/grouped.json",
+      "size": 1360,
+      "sha256": "c0c142f273a9104d54a74b8df083250f13dd0f7f778db218c33d184df4fd74a2"
+    },
+    {
+      "path": "examples/index.md",
+      "size": 1204,
+      "sha256": "065eaa3d4f1fbfd89233d5b7a85935498f8d8552973f1c8a2809f64a938f7ff1"
+    },
+    {
+      "path": "examples/label.json",
+      "size": 1286,
+      "sha256": "27ea8ab278ddb5d218587477466a631ed952a6acb86676036f4549b437a0d1d0"
+    },
+    {
+      "path": "examples/main-and-subreport.json",
+      "size": 2117,
+      "sha256": "9e1102140ea0909784bb8fa40552082fe6d6a665fe53bf358556bba0c1320aa0"
+    },
+    {
+      "path": "examples/replace-column.json",
+      "size": 433,
+      "sha256": "6b75b56cec393b262f166f68b9401a3338c303f2a51f658344f4521dec29f2e7"
+    },
+    {
+      "path": "examples/selected-lines.json",
+      "size": 540,
+      "sha256": "17079b157301c7157915329003a9a3b406e8e498e98f99b099ca099eaba2fb29"
+    },
+    {
+      "path": "examples/sql-and-layout.json",
+      "size": 338,
+      "sha256": "b7c32e2c1e96567850eae11c45c3b1bdd01186038d92bfc261381d6fe511567b"
+    },
+    {
+      "path": "examples/table-and-images.json",
+      "size": 1502,
+      "sha256": "70e1442c20c8abe37ee6f7ee47b8fb6c4a57c531120fee5b3e15812bda7c0f3c"
+    },
+    {
+      "path": "references/advanced-migration.md",
+      "size": 2120,
+      "sha256": "b47b1a5d1c6db943ac95fa8de97ae4cf75ff9c9aacf26010ee84b83035837828"
+    },
+    {
+      "path": "references/analyze.md",
+      "size": 1603,
+      "sha256": "0eba02de23a559ac6de48ee54022845c9163a83a00c236839e2c1c36fe9352a7"
+    },
+    {
+      "path": "references/business-inputs.md",
+      "size": 1619,
+      "sha256": "d0a070557b50f216bf0f40aff7069702fccfe6c29db3a933f82d150acf112ab1"
+    },
+    {
+      "path": "references/create.md",
+      "size": 2701,
+      "sha256": "5ffeeee39e18c4c240f7abb9a5479fc693e8cc09ab9244abd316ee33db30736a"
+    },
+    {
+      "path": "references/data-parameters.md",
+      "size": 2022,
+      "sha256": "65adc20d958dc1e3e0ed27937ecf51ef17404860600087c99ff875db634939ab"
+    },
+    {
+      "path": "references/edit.md",
+      "size": 3198,
+      "sha256": "a409ef65e2b523b069632255fcf81fef06052fb98393a2e18248a1909b476ed8"
+    },
+    {
+      "path": "references/files-and-runtimes.md",
+      "size": 13089,
+      "sha256": "767757ad23fc5ecae58c24962da7487108085dd7a5400d61938e7e220b5ba399"
+    },
+    {
+      "path": "references/layout-print.md",
+      "size": 2492,
+      "sha256": "b439818c3a83ed787a67c4c0da1ddb9b2b6f4244813dfbc5548777088f052c27"
+    },
+    {
+      "path": "references/preview-deliver.md",
+      "size": 3871,
+      "sha256": "a3db732712817cbbe7361911b93bc27af5b44f1cecf16ce91d554d4e3ee11499"
+    },
+    {
+      "path": "references/recover.md",
+      "size": 3220,
+      "sha256": "b087774f4d53512cae8af38da942d47e247df91d503489abdda58509eb2148f3"
+    },
+    {
+      "path": "scripts/macos/common.sh",
+      "size": 1794,
+      "sha256": "6c004becb34650a98dd3bf5e90c0f13d5e4c1543e3ca3532e453cdbfd8fe7c4d"
+    },
+    {
+      "path": "scripts/macos/download.sh",
+      "size": 2310,
+      "sha256": "4f49c37a54dd9b875a917609997083acdbc85c4c6dc435efce2039aadfa79ca6"
+    },
+    {
+      "path": "scripts/macos/image_info.sh",
+      "size": 753,
+      "sha256": "d976ce3f5ec2a1b2cf2203837028f06d7f71ce763ca16d0b572ceb79946b0215"
+    },
+    {
+      "path": "scripts/macos/upload.sh",
+      "size": 2406,
+      "sha256": "762c2ed01db9b74e03569bd2244822be930fbd38059aa455eed8f14ce7bcb142"
+    },
+    {
+      "path": "scripts/macos/xml_inspect.sh",
+      "size": 1476,
+      "sha256": "6031e0de82f9cc78fe91336d5778c13e4b4f0d92bb69d64c6484b4b765d495cd"
+    },
+    {
+      "path": "scripts/node/download.cjs",
+      "size": 66,
+      "sha256": "3bd1d7fb0a3e707343db33af514ed286d03cb427e65ebd5ea9e0dc7244be6161"
+    },
+    {
+      "path": "scripts/node/download.mjs",
+      "size": 75,
+      "sha256": "b707081c48b25b040b216bd83d75d80665851e0ff0187483241a1ff3bb075960"
+    },
+    {
+      "path": "scripts/node/http.cjs",
+      "size": 9585,
+      "sha256": "af6bf677f2981feb2b33c895479dc6d4c26d6add4363c90315055f67f33bff71"
+    },
+    {
+      "path": "scripts/node/image_info.cjs",
+      "size": 2312,
+      "sha256": "6551ef26a29fb590776fc4dd43c8d825300dbca3e876948c2bc9ab0cd7273f49"
+    },
+    {
+      "path": "scripts/node/image_info.mjs",
+      "size": 58,
+      "sha256": "4c3d579aa119e63062ab2e8220ca35d1c76b5d14232aa5f40ef4fa2d46f8b343"
+    },
+    {
+      "path": "scripts/node/pdf_preview.cjs",
+      "size": 6084,
+      "sha256": "f80164a9296b389360d8a307a22742938c586e41985c866efeb89780f97ee4d2"
+    },
+    {
+      "path": "scripts/node/pdf_preview.mjs",
+      "size": 57,
+      "sha256": "0367baa549a16f7edcd9681d96fead2720fee550b9b99d5673276f1abe4f414a"
+    },
+    {
+      "path": "scripts/node/read_text.cjs",
+      "size": 2321,
+      "sha256": "2f0402f317243cdbd716a1a126e77681c77715c126d45788c335362d494e6d20"
+    },
+    {
+      "path": "scripts/node/read_text.mjs",
+      "size": 96,
+      "sha256": "0ba927c65355e2fedd8d04a998e9dd0e2b11285ece90c7516783fb6bfc782b35"
+    },
+    {
+      "path": "scripts/node/transfer_input.cjs",
+      "size": 3723,
+      "sha256": "cf844e38bea5f505326d8b9639cec8db4653a055255cf931a4b478ae6417fe9e"
+    },
+    {
+      "path": "scripts/node/transfer_input.mjs",
+      "size": 92,
+      "sha256": "bc12a1279cde0c4d61ae8fd5aa975ea5a7be063d1108be4daba76ce550b406b6"
+    },
+    {
+      "path": "scripts/node/upload.cjs",
+      "size": 125,
+      "sha256": "d088ec15e2cd9a7085e317c4d02358a77fe823a3d322c55097e8444f917ec266"
+    },
+    {
+      "path": "scripts/node/upload.mjs",
+      "size": 133,
+      "sha256": "3dc3b2d55c9092a88a70c76f2dfbe3bc98eddb8cd2b201bef76f610d5dad4fa9"
+    },
+    {
+      "path": "scripts/powershell/download.ps1",
+      "size": 7221,
+      "sha256": "60221f4af3812a7ebbf04b41548719e319f444c5fe546a466139da403b1763fb"
+    },
+    {
+      "path": "scripts/powershell/image_info.ps1",
+      "size": 1577,
+      "sha256": "35e904c344fde8021a0fa531cceb26f6c7c09a1d0b5abae8a32ea54879b3a80a"
+    },
+    {
+      "path": "scripts/powershell/upload.ps1",
+      "size": 7665,
+      "sha256": "ec4c076235c0604d71e5034bf9c8b31c10916d77f925f653398c7aa64f5a5aab"
+    },
+    {
+      "path": "scripts/powershell/xml_inspect.ps1",
+      "size": 3265,
+      "sha256": "147711d9981da51f2896fc92605ff3246e80234b43c82779460ec7446e75ac64"
+    },
+    {
+      "path": "scripts/python/download.py",
+      "size": 4591,
+      "sha256": "4c5a0c2b06326e27c50b5dca80fad7085608c2e15f0b8723c8935b59ad124b49"
+    },
+    {
+      "path": "scripts/python/image_info.py",
+      "size": 2632,
+      "sha256": "414678ae6489d251d27aee43bfeede08e948cc6e3fc4d15f65fd43ac05e3aa93"
+    },
+    {
+      "path": "scripts/python/pdf_preview.py",
+      "size": 6464,
+      "sha256": "344e099efbed86cce27ec91239b4e510b0ed3ee8544b882108afc7c215c8db59"
+    },
+    {
+      "path": "scripts/python/read_text.py",
+      "size": 1899,
+      "sha256": "bf4e7e4dd2afb9c7759225039c8b9e2470c7ed718932eb5b45ea9b64c44a88f1"
+    },
+    {
+      "path": "scripts/python/transfer_input.py",
+      "size": 4094,
+      "sha256": "9b5716c9fa4b684eecca9681e11fb2ab4d3434e5e33182ad8890b8283f67b5b1"
+    },
+    {
+      "path": "scripts/python/upload.py",
+      "size": 5835,
+      "sha256": "ac8c46671639a0f0a876a88ba71694a0e922eeb20d047979e52fe65a79b90cd6"
+    },
+    {
+      "path": "scripts/python/xml_inspect.py",
+      "size": 4246,
+      "sha256": "04a7a240dc444b8be982c09c6a8323e7a06ebc0f637f5252a462b6db645ee771"
+    },
+    {
+      "path": "skill-version.json",
+      "size": 4267,
+      "sha256": "bdb261f88a860eba76dff05647098dc2f0091cf77f0c7edd57151531929c7139"
+    },
+    {
+      "path": "SKILL.md",
+      "size": 6926,
+      "sha256": "1f66364efc9c6d69a6bec4359410ec23ef9ee178e79e060e7532c4e5f257c89f"
+    },
+    {
+      "path": "validation-report.md",
+      "size": 2504,
+      "sha256": "4519893d292e5aa65966357bfd0103040a4c5223af2b19a778775d541f2b2bea"
+    }
+  ]
+}

@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+### Added
+
+- 独立 `ava-cr-reports` 插件，工作区引用已注册 AVA CR 应用，配套独立 Codex、Claude Code、WorkBuddy、Cursor 客户端目录与 Skill 分发。
+- 主仓 ZIP 导入、逐文件摘要校验、来源 provenance、受管内容漂移检查及统一市场版本渲染。
+- Release 附件打包：插件 ZIP、客户端 ZIP、独立 Skill ZIP、来源记录与 SHA256SUMS。
+
+### Changed
+
+- 市场保留原有身份并增加第三项；版本、校验、测试和发布工作流覆盖新增分发，当前不升版。
+
 ## [0.3.0] - 2026-09-11
 
 ### Added

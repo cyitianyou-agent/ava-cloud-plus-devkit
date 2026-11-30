@@ -1,0 +1,12 @@
+{
+  "name": "ava-cr-cursor",
+  "plugins": [
+    {
+      "name": "ava-cr-reports",
+      "source": "./clients/cursor/plugins/ava-cr-reports"
+    }
+  ],
+  "owner": {
+    "name": "AVA"
+  }
+}

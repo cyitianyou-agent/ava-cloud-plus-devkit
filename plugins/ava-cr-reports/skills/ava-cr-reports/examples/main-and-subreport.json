@@ -1,0 +1,88 @@
+{
+  "requestId": "44444444-4444-4444-8444-000000000005",
+  "dataSets": [
+    {
+      "alias": "Command",
+      "sourceId": "11111111-1111-4111-8111-111111111111",
+      "configVersion": "22222222-2222-4222-8222-222222222222",
+      "sql": "SELECT T.DocEntry, T.ItemCode FROM dbo.ExampleOrders AS T WHERE T.DocEntry={?DocEntry}",
+      "parameters": [
+        {
+          "name": "DocEntry",
+          "type": "int",
+          "value": "28"
+        }
+      ]
+    }
+  ],
+  "subreports": [
+    {
+      "name": "Components",
+      "section": "$reportFooter",
+      "left": 0,
+      "top": 0,
+      "width": 7000,
+      "height": 2000,
+      "dataSets": [
+        {
+          "alias": "Command",
+          "sourceId": "11111111-1111-4111-8111-111111111111",
+          "configVersion": "22222222-2222-4222-8222-222222222222",
+          "sql": "SELECT T.ItemCode, T.ClosedQty FROM dbo.ExampleLines AS T WHERE T.DocEntry={?DocEntry}",
+          "parameters": [
+            {
+              "name": "DocEntry",
+              "type": "int",
+              "value": "28"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "action": "addField",
+      "name": "OrderItem",
+      "section": "$details",
+      "field": "{Command.ItemCode}",
+      "properties": {
+        "width": 3000,
+        "height": 300
+      }
+    },
+    {
+      "action": "addTable",
+      "scope": "subreport:0",
+      "name": "Parts",
+      "section": "$details",
+      "header": "$reportHeader",
+      "columns": [
+        {
+          "name": "Code",
+          "title": "物料",
+          "field": "{Command.ItemCode}",
+          "width": 3000
+        },
+        {
+          "name": "Qty",
+          "title": "已清数量",
+          "field": "{Command.ClosedQty}",
+          "width": 1800,
+          "properties": {
+            "decimals": 2
+          }
+        }
+      ],
+      "properties": {
+        "fontName": "SimSun",
+        "fontSize": 10
+      }
+    }
+  ],
+  "delivery": {
+    "parameters": {
+      "DocEntry": 28
+    }
+  }
+}

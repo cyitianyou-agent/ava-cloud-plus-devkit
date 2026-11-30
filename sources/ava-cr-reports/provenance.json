@@ -1,0 +1,677 @@
+{
+  "sourceZipSha256": "37bc949f2ffdd38f6415dadafb0e89f7b3dce09b51d099abaafe1b2fee0ba5f4",
+  "source": {
+    "formatVersion": 1,
+    "name": "ava-cr-reports",
+    "sourceCommit": "06b0514fc21b551217c3ef19c7c67c9539018c7a",
+    "platformVersion": "26.1124.10365",
+    "skillVersion": "1.0.6",
+    "catalogRevision": "b453d1d0ef002ccfe0bbd429a0e16a930b4f88fa07530addc91f5d39624c9a89",
+    "toolInputsSha256": "7adf890ef0f8349e80d43e2f2432e719bee86ae5e1a86243a30b5bea91fd6d3a",
+    "files": [
+      {
+        "path": "skills/ava-cr-reports/SKILL.md",
+        "size": 6926,
+        "sha256": "1f66364efc9c6d69a6bec4359410ec23ef9ee178e79e060e7532c4e5f257c89f"
+      },
+      {
+        "path": "skills/ava-cr-reports/examples/business-cases.md",
+        "size": 1708,
+        "sha256": "b2c0df6e602c868db73da85f287c4415261382332d3e9409d7f692d5c91a84a8"
+      },
+      {
+        "path": "skills/ava-cr-reports/examples/command-edit.json",
+        "size": 623,
+        "sha256": "524c7a544e39366a481957cc75502072719ca1168d3a1e0df13ce5062679162b"
+      },
+      {
+        "path": "skills/ava-cr-reports/examples/grouped.json",
+        "size": 1360,
+        "sha256": "c0c142f273a9104d54a74b8df083250f13dd0f7f778db218c33d184df4fd74a2"
+      },
+      {
+        "path": "skills/ava-cr-reports/examples/index.md",
+        "size": 1204,
+        "sha256": "065eaa3d4f1fbfd89233d5b7a85935498f8d8552973f1c8a2809f64a938f7ff1"
+      },
+      {
+        "path": "skills/ava-cr-reports/examples/label.json",
+        "size": 1286,
+        "sha256": "27ea8ab278ddb5d218587477466a631ed952a6acb86676036f4549b437a0d1d0"
+      },
+      {
+        "path": "skills/ava-cr-reports/examples/main-and-subreport.json",
+        "size": 2117,
+        "sha256": "9e1102140ea0909784bb8fa40552082fe6d6a665fe53bf358556bba0c1320aa0"
+      },
+      {
+        "path": "skills/ava-cr-reports/examples/replace-column.json",
+        "size": 433,
+        "sha256": "6b75b56cec393b262f166f68b9401a3338c303f2a51f658344f4521dec29f2e7"
+      },
+      {
+        "path": "skills/ava-cr-reports/examples/selected-lines.json",
+        "size": 540,
+        "sha256": "17079b157301c7157915329003a9a3b406e8e498e98f99b099ca099eaba2fb29"
+      },
+      {
+        "path": "skills/ava-cr-reports/examples/sql-and-layout.json",
+        "size": 338,
+        "sha256": "b7c32e2c1e96567850eae11c45c3b1bdd01186038d92bfc261381d6fe511567b"
+      },
+      {
+        "path": "skills/ava-cr-reports/examples/table-and-images.json",
+        "size": 1502,
+        "sha256": "70e1442c20c8abe37ee6f7ee47b8fb6c4a57c531120fee5b3e15812bda7c0f3c"
+      },
+      {
+        "path": "skills/ava-cr-reports/package-manifest.json",
+        "size": 8344,
+        "sha256": "469eda4fc161a78a04ae907f34426a76332a2417f63f5666d7d232b3cf099909"
+      },
+      {
+        "path": "skills/ava-cr-reports/references/advanced-migration.md",
+        "size": 2120,
+        "sha256": "b47b1a5d1c6db943ac95fa8de97ae4cf75ff9c9aacf26010ee84b83035837828"
+      },
+      {
+        "path": "skills/ava-cr-reports/references/analyze.md",
+        "size": 1603,
+        "sha256": "0eba02de23a559ac6de48ee54022845c9163a83a00c236839e2c1c36fe9352a7"
+      },
+      {
+        "path": "skills/ava-cr-reports/references/business-inputs.md",
+        "size": 1619,
+        "sha256": "d0a070557b50f216bf0f40aff7069702fccfe6c29db3a933f82d150acf112ab1"
+      },
+      {
+        "path": "skills/ava-cr-reports/references/create.md",
+        "size": 2701,
+        "sha256": "5ffeeee39e18c4c240f7abb9a5479fc693e8cc09ab9244abd316ee33db30736a"
+      },
+      {
+        "path": "skills/ava-cr-reports/references/data-parameters.md",
+        "size": 2022,
+        "sha256": "65adc20d958dc1e3e0ed27937ecf51ef17404860600087c99ff875db634939ab"
+      },
+      {
+        "path": "skills/ava-cr-reports/references/edit.md",
+        "size": 3198,
+        "sha256": "a409ef65e2b523b069632255fcf81fef06052fb98393a2e18248a1909b476ed8"
+      },
+      {
+        "path": "skills/ava-cr-reports/references/files-and-runtimes.md",
+        "size": 13089,
+        "sha256": "767757ad23fc5ecae58c24962da7487108085dd7a5400d61938e7e220b5ba399"
+      },
+      {
+        "path": "skills/ava-cr-reports/references/layout-print.md",
+        "size": 2492,
+        "sha256": "b439818c3a83ed787a67c4c0da1ddb9b2b6f4244813dfbc5548777088f052c27"
+      },
+      {
+        "path": "skills/ava-cr-reports/references/preview-deliver.md",
+        "size": 3871,
+        "sha256": "a3db732712817cbbe7361911b93bc27af5b44f1cecf16ce91d554d4e3ee11499"
+      },
+      {
+        "path": "skills/ava-cr-reports/references/recover.md",
+        "size": 3220,
+        "sha256": "b087774f4d53512cae8af38da942d47e247df91d503489abdda58509eb2148f3"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/macos/common.sh",
+        "size": 1794,
+        "sha256": "6c004becb34650a98dd3bf5e90c0f13d5e4c1543e3ca3532e453cdbfd8fe7c4d"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/macos/download.sh",
+        "size": 2310,
+        "sha256": "4f49c37a54dd9b875a917609997083acdbc85c4c6dc435efce2039aadfa79ca6"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/macos/image_info.sh",
+        "size": 753,
+        "sha256": "d976ce3f5ec2a1b2cf2203837028f06d7f71ce763ca16d0b572ceb79946b0215"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/macos/upload.sh",
+        "size": 2406,
+        "sha256": "762c2ed01db9b74e03569bd2244822be930fbd38059aa455eed8f14ce7bcb142"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/macos/xml_inspect.sh",
+        "size": 1476,
+        "sha256": "6031e0de82f9cc78fe91336d5778c13e4b4f0d92bb69d64c6484b4b765d495cd"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/node/download.cjs",
+        "size": 66,
+        "sha256": "3bd1d7fb0a3e707343db33af514ed286d03cb427e65ebd5ea9e0dc7244be6161"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/node/download.mjs",
+        "size": 75,
+        "sha256": "b707081c48b25b040b216bd83d75d80665851e0ff0187483241a1ff3bb075960"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/node/http.cjs",
+        "size": 9585,
+        "sha256": "af6bf677f2981feb2b33c895479dc6d4c26d6add4363c90315055f67f33bff71"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/node/image_info.cjs",
+        "size": 2312,
+        "sha256": "6551ef26a29fb590776fc4dd43c8d825300dbca3e876948c2bc9ab0cd7273f49"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/node/image_info.mjs",
+        "size": 58,
+        "sha256": "4c3d579aa119e63062ab2e8220ca35d1c76b5d14232aa5f40ef4fa2d46f8b343"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/node/pdf_preview.cjs",
+        "size": 6084,
+        "sha256": "f80164a9296b389360d8a307a22742938c586e41985c866efeb89780f97ee4d2"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/node/pdf_preview.mjs",
+        "size": 57,
+        "sha256": "0367baa549a16f7edcd9681d96fead2720fee550b9b99d5673276f1abe4f414a"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/node/read_text.cjs",
+        "size": 2321,
+        "sha256": "2f0402f317243cdbd716a1a126e77681c77715c126d45788c335362d494e6d20"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/node/read_text.mjs",
+        "size": 96,
+        "sha256": "0ba927c65355e2fedd8d04a998e9dd0e2b11285ece90c7516783fb6bfc782b35"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/node/transfer_input.cjs",
+        "size": 3723,
+        "sha256": "cf844e38bea5f505326d8b9639cec8db4653a055255cf931a4b478ae6417fe9e"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/node/transfer_input.mjs",
+        "size": 92,
+        "sha256": "bc12a1279cde0c4d61ae8fd5aa975ea5a7be063d1108be4daba76ce550b406b6"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/node/upload.cjs",
+        "size": 125,
+        "sha256": "d088ec15e2cd9a7085e317c4d02358a77fe823a3d322c55097e8444f917ec266"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/node/upload.mjs",
+        "size": 133,
+        "sha256": "3dc3b2d55c9092a88a70c76f2dfbe3bc98eddb8cd2b201bef76f610d5dad4fa9"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/powershell/download.ps1",
+        "size": 7221,
+        "sha256": "60221f4af3812a7ebbf04b41548719e319f444c5fe546a466139da403b1763fb"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/powershell/image_info.ps1",
+        "size": 1577,
+        "sha256": "35e904c344fde8021a0fa531cceb26f6c7c09a1d0b5abae8a32ea54879b3a80a"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/powershell/upload.ps1",
+        "size": 7665,
+        "sha256": "ec4c076235c0604d71e5034bf9c8b31c10916d77f925f653398c7aa64f5a5aab"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/powershell/xml_inspect.ps1",
+        "size": 3265,
+        "sha256": "147711d9981da51f2896fc92605ff3246e80234b43c82779460ec7446e75ac64"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/python/download.py",
+        "size": 4591,
+        "sha256": "4c5a0c2b06326e27c50b5dca80fad7085608c2e15f0b8723c8935b59ad124b49"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/python/image_info.py",
+        "size": 2632,
+        "sha256": "414678ae6489d251d27aee43bfeede08e948cc6e3fc4d15f65fd43ac05e3aa93"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/python/pdf_preview.py",
+        "size": 6464,
+        "sha256": "344e099efbed86cce27ec91239b4e510b0ed3ee8544b882108afc7c215c8db59"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/python/read_text.py",
+        "size": 1899,
+        "sha256": "bf4e7e4dd2afb9c7759225039c8b9e2470c7ed718932eb5b45ea9b64c44a88f1"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/python/transfer_input.py",
+        "size": 4094,
+        "sha256": "9b5716c9fa4b684eecca9681e11fb2ab4d3434e5e33182ad8890b8283f67b5b1"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/python/upload.py",
+        "size": 5835,
+        "sha256": "ac8c46671639a0f0a876a88ba71694a0e922eeb20d047979e52fe65a79b90cd6"
+      },
+      {
+        "path": "skills/ava-cr-reports/scripts/python/xml_inspect.py",
+        "size": 4246,
+        "sha256": "04a7a240dc444b8be982c09c6a8323e7a06ebc0f637f5252a462b6db645ee771"
+      },
+      {
+        "path": "skills/ava-cr-reports/skill-version.json",
+        "size": 4267,
+        "sha256": "bdb261f88a860eba76dff05647098dc2f0091cf77f0c7edd57151531929c7139"
+      },
+      {
+        "path": "skills/ava-cr-reports/validation-report.md",
+        "size": 2504,
+        "sha256": "4519893d292e5aa65966357bfd0103040a4c5223af2b19a778775d541f2b2bea"
+      },
+      {
+        "path": "templates/claude-code/.claude-plugin/plugin.json",
+        "size": 209,
+        "sha256": "b46dcfd2ac9a21e1aed8d7afcaccf494a5e948c0c178874df61ce2e6fc9ab8ab"
+      },
+      {
+        "path": "templates/claude-code/.mcp.json",
+        "size": 126,
+        "sha256": "353f02846a0bdd99fb4bfb892787ac9b78c48b3b55310c8116c619a0bd59d488"
+      },
+      {
+        "path": "templates/codex-standalone/mcp.json",
+        "size": 524,
+        "sha256": "c080d0702a4de743587aef86dbe071c7eede923aafdef2c931f2b3fe3e92df87"
+      },
+      {
+        "path": "templates/codex-standalone/plugin.json",
+        "size": 1020,
+        "sha256": "4ab420ae4c938bff8ccb080f00311a9672e72fe440ba9d918e7d1379fd8bae36"
+      },
+      {
+        "path": "templates/cursor/mcp.json",
+        "size": 209,
+        "sha256": "a32adeff3d58697fdc7b88f187aa96201f7d9943c55d505d1580d6221eb409cc"
+      },
+      {
+        "path": "templates/cursor/plugin.json",
+        "size": 284,
+        "sha256": "af6fbb27358e2dcd05dbb10271095ead6a46694515dc0c6a77e2b92a58fefe19"
+      },
+      {
+        "path": "templates/openai-workspace/.app.json",
+        "size": 123,
+        "sha256": "ad4f10888bb35c1ff7354b447022593f6b36f4e4769cb295397e4675aebe8ebe"
+      },
+      {
+        "path": "templates/openai-workspace/.codex-plugin/plugin.json",
+        "size": 883,
+        "sha256": "f9e4284a418ff2833554bb8fb3d797e12372a48821cd272534f646fb03187190"
+      },
+      {
+        "path": "templates/workbuddy/.workbuddy-plugin/plugin.json",
+        "size": 209,
+        "sha256": "b46dcfd2ac9a21e1aed8d7afcaccf494a5e948c0c178874df61ce2e6fc9ab8ab"
+      },
+      {
+        "path": "templates/workbuddy/mcp.json",
+        "size": 209,
+        "sha256": "a32adeff3d58697fdc7b88f187aa96201f7d9943c55d505d1580d6221eb409cc"
+      }
+    ]
+  },
+  "managedFiles": {
+    ".claude-plugin/marketplace.json": "8a2d7c01e0c9d63acee2e9a8960897220aa6d608e1c5681a73a569d1f7ca42ca",
+    ".codebuddy-plugin/marketplace.json": "109220bba58f85692508260d22d7fd8c46e104c6cda1b2165c22e4bc3700829f",
+    ".cursor-plugin/marketplace.json": "9940be91e22f5cfaecaec1a6327881298ac618de4c3e662a2bb9647d7ed9ef25",
+    "clients/claude-code/.claude-plugin/marketplace.json": "e2a31aedad316e84bd95fcd40c73d310018ba4875f7e58fecb3823104387bad1",
+    "clients/claude-code/plugins/ava-cr-reports/.claude-plugin/plugin.json": "3ed3ad6550f41bc47222857464754336aee081ffdd1bdc3a142555c42827da1d",
+    "clients/claude-code/plugins/ava-cr-reports/.mcp.json": "353f02846a0bdd99fb4bfb892787ac9b78c48b3b55310c8116c619a0bd59d488",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/examples/business-cases.md": "b2c0df6e602c868db73da85f287c4415261382332d3e9409d7f692d5c91a84a8",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/examples/command-edit.json": "524c7a544e39366a481957cc75502072719ca1168d3a1e0df13ce5062679162b",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/examples/grouped.json": "c0c142f273a9104d54a74b8df083250f13dd0f7f778db218c33d184df4fd74a2",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/examples/index.md": "065eaa3d4f1fbfd89233d5b7a85935498f8d8552973f1c8a2809f64a938f7ff1",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/examples/label.json": "27ea8ab278ddb5d218587477466a631ed952a6acb86676036f4549b437a0d1d0",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/examples/main-and-subreport.json": "9e1102140ea0909784bb8fa40552082fe6d6a665fe53bf358556bba0c1320aa0",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/examples/replace-column.json": "6b75b56cec393b262f166f68b9401a3338c303f2a51f658344f4521dec29f2e7",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/examples/selected-lines.json": "17079b157301c7157915329003a9a3b406e8e498e98f99b099ca099eaba2fb29",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/examples/sql-and-layout.json": "b7c32e2c1e96567850eae11c45c3b1bdd01186038d92bfc261381d6fe511567b",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/examples/table-and-images.json": "70e1442c20c8abe37ee6f7ee47b8fb6c4a57c531120fee5b3e15812bda7c0f3c",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/package-manifest.json": "469eda4fc161a78a04ae907f34426a76332a2417f63f5666d7d232b3cf099909",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/references/advanced-migration.md": "b47b1a5d1c6db943ac95fa8de97ae4cf75ff9c9aacf26010ee84b83035837828",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/references/analyze.md": "0eba02de23a559ac6de48ee54022845c9163a83a00c236839e2c1c36fe9352a7",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/references/business-inputs.md": "d0a070557b50f216bf0f40aff7069702fccfe6c29db3a933f82d150acf112ab1",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/references/create.md": "5ffeeee39e18c4c240f7abb9a5479fc693e8cc09ab9244abd316ee33db30736a",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/references/data-parameters.md": "65adc20d958dc1e3e0ed27937ecf51ef17404860600087c99ff875db634939ab",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/references/edit.md": "a409ef65e2b523b069632255fcf81fef06052fb98393a2e18248a1909b476ed8",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/references/files-and-runtimes.md": "767757ad23fc5ecae58c24962da7487108085dd7a5400d61938e7e220b5ba399",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/references/layout-print.md": "b439818c3a83ed787a67c4c0da1ddb9b2b6f4244813dfbc5548777088f052c27",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/references/preview-deliver.md": "a3db732712817cbbe7361911b93bc27af5b44f1cecf16ce91d554d4e3ee11499",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/references/recover.md": "b087774f4d53512cae8af38da942d47e247df91d503489abdda58509eb2148f3",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/common.sh": "6c004becb34650a98dd3bf5e90c0f13d5e4c1543e3ca3532e453cdbfd8fe7c4d",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/download.sh": "4f49c37a54dd9b875a917609997083acdbc85c4c6dc435efce2039aadfa79ca6",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/image_info.sh": "d976ce3f5ec2a1b2cf2203837028f06d7f71ce763ca16d0b572ceb79946b0215",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/upload.sh": "762c2ed01db9b74e03569bd2244822be930fbd38059aa455eed8f14ce7bcb142",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/xml_inspect.sh": "6031e0de82f9cc78fe91336d5778c13e4b4f0d92bb69d64c6484b4b765d495cd",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/download.cjs": "3bd1d7fb0a3e707343db33af514ed286d03cb427e65ebd5ea9e0dc7244be6161",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/download.mjs": "b707081c48b25b040b216bd83d75d80665851e0ff0187483241a1ff3bb075960",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/http.cjs": "af6bf677f2981feb2b33c895479dc6d4c26d6add4363c90315055f67f33bff71",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/image_info.cjs": "6551ef26a29fb590776fc4dd43c8d825300dbca3e876948c2bc9ab0cd7273f49",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/image_info.mjs": "4c3d579aa119e63062ab2e8220ca35d1c76b5d14232aa5f40ef4fa2d46f8b343",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/pdf_preview.cjs": "f80164a9296b389360d8a307a22742938c586e41985c866efeb89780f97ee4d2",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/pdf_preview.mjs": "0367baa549a16f7edcd9681d96fead2720fee550b9b99d5673276f1abe4f414a",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/read_text.cjs": "2f0402f317243cdbd716a1a126e77681c77715c126d45788c335362d494e6d20",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/read_text.mjs": "0ba927c65355e2fedd8d04a998e9dd0e2b11285ece90c7516783fb6bfc782b35",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/transfer_input.cjs": "cf844e38bea5f505326d8b9639cec8db4653a055255cf931a4b478ae6417fe9e",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/transfer_input.mjs": "bc12a1279cde0c4d61ae8fd5aa975ea5a7be063d1108be4daba76ce550b406b6",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/upload.cjs": "d088ec15e2cd9a7085e317c4d02358a77fe823a3d322c55097e8444f917ec266",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/upload.mjs": "3dc3b2d55c9092a88a70c76f2dfbe3bc98eddb8cd2b201bef76f610d5dad4fa9",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/download.ps1": "60221f4af3812a7ebbf04b41548719e319f444c5fe546a466139da403b1763fb",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/image_info.ps1": "35e904c344fde8021a0fa531cceb26f6c7c09a1d0b5abae8a32ea54879b3a80a",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/upload.ps1": "ec4c076235c0604d71e5034bf9c8b31c10916d77f925f653398c7aa64f5a5aab",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/xml_inspect.ps1": "147711d9981da51f2896fc92605ff3246e80234b43c82779460ec7446e75ac64",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/download.py": "4c5a0c2b06326e27c50b5dca80fad7085608c2e15f0b8723c8935b59ad124b49",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/image_info.py": "414678ae6489d251d27aee43bfeede08e948cc6e3fc4d15f65fd43ac05e3aa93",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/pdf_preview.py": "344e099efbed86cce27ec91239b4e510b0ed3ee8544b882108afc7c215c8db59",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/read_text.py": "bf4e7e4dd2afb9c7759225039c8b9e2470c7ed718932eb5b45ea9b64c44a88f1",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/transfer_input.py": "9b5716c9fa4b684eecca9681e11fb2ab4d3434e5e33182ad8890b8283f67b5b1",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/upload.py": "ac8c46671639a0f0a876a88ba71694a0e922eeb20d047979e52fe65a79b90cd6",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/xml_inspect.py": "04a7a240dc444b8be982c09c6a8323e7a06ebc0f637f5252a462b6db645ee771",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/skill-version.json": "bdb261f88a860eba76dff05647098dc2f0091cf77f0c7edd57151531929c7139",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/SKILL.md": "1f66364efc9c6d69a6bec4359410ec23ef9ee178e79e060e7532c4e5f257c89f",
+    "clients/claude-code/plugins/ava-cr-reports/skills/ava-cr-reports/validation-report.md": "4519893d292e5aa65966357bfd0103040a4c5223af2b19a778775d541f2b2bea",
+    "clients/codex-standalone/.agents/plugins/marketplace.json": "abf723328b8081af0f6359171e9db5d73fe610dde5e24ee4d2037c12bd9be771",
+    "clients/codex-standalone/plugins/ava-cr-reports/mcp.json": "c080d0702a4de743587aef86dbe071c7eede923aafdef2c931f2b3fe3e92df87",
+    "clients/codex-standalone/plugins/ava-cr-reports/plugin.json": "80426788b02ccf40eedc976021f38e734d77f904b1e1c2c72bbbfaf45ea130cf",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/examples/business-cases.md": "b2c0df6e602c868db73da85f287c4415261382332d3e9409d7f692d5c91a84a8",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/examples/command-edit.json": "524c7a544e39366a481957cc75502072719ca1168d3a1e0df13ce5062679162b",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/examples/grouped.json": "c0c142f273a9104d54a74b8df083250f13dd0f7f778db218c33d184df4fd74a2",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/examples/index.md": "065eaa3d4f1fbfd89233d5b7a85935498f8d8552973f1c8a2809f64a938f7ff1",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/examples/label.json": "27ea8ab278ddb5d218587477466a631ed952a6acb86676036f4549b437a0d1d0",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/examples/main-and-subreport.json": "9e1102140ea0909784bb8fa40552082fe6d6a665fe53bf358556bba0c1320aa0",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/examples/replace-column.json": "6b75b56cec393b262f166f68b9401a3338c303f2a51f658344f4521dec29f2e7",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/examples/selected-lines.json": "17079b157301c7157915329003a9a3b406e8e498e98f99b099ca099eaba2fb29",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/examples/sql-and-layout.json": "b7c32e2c1e96567850eae11c45c3b1bdd01186038d92bfc261381d6fe511567b",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/examples/table-and-images.json": "70e1442c20c8abe37ee6f7ee47b8fb6c4a57c531120fee5b3e15812bda7c0f3c",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/package-manifest.json": "469eda4fc161a78a04ae907f34426a76332a2417f63f5666d7d232b3cf099909",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/references/advanced-migration.md": "b47b1a5d1c6db943ac95fa8de97ae4cf75ff9c9aacf26010ee84b83035837828",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/references/analyze.md": "0eba02de23a559ac6de48ee54022845c9163a83a00c236839e2c1c36fe9352a7",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/references/business-inputs.md": "d0a070557b50f216bf0f40aff7069702fccfe6c29db3a933f82d150acf112ab1",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/references/create.md": "5ffeeee39e18c4c240f7abb9a5479fc693e8cc09ab9244abd316ee33db30736a",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/references/data-parameters.md": "65adc20d958dc1e3e0ed27937ecf51ef17404860600087c99ff875db634939ab",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/references/edit.md": "a409ef65e2b523b069632255fcf81fef06052fb98393a2e18248a1909b476ed8",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/references/files-and-runtimes.md": "767757ad23fc5ecae58c24962da7487108085dd7a5400d61938e7e220b5ba399",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/references/layout-print.md": "b439818c3a83ed787a67c4c0da1ddb9b2b6f4244813dfbc5548777088f052c27",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/references/preview-deliver.md": "a3db732712817cbbe7361911b93bc27af5b44f1cecf16ce91d554d4e3ee11499",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/references/recover.md": "b087774f4d53512cae8af38da942d47e247df91d503489abdda58509eb2148f3",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/common.sh": "6c004becb34650a98dd3bf5e90c0f13d5e4c1543e3ca3532e453cdbfd8fe7c4d",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/download.sh": "4f49c37a54dd9b875a917609997083acdbc85c4c6dc435efce2039aadfa79ca6",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/image_info.sh": "d976ce3f5ec2a1b2cf2203837028f06d7f71ce763ca16d0b572ceb79946b0215",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/upload.sh": "762c2ed01db9b74e03569bd2244822be930fbd38059aa455eed8f14ce7bcb142",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/xml_inspect.sh": "6031e0de82f9cc78fe91336d5778c13e4b4f0d92bb69d64c6484b4b765d495cd",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/download.cjs": "3bd1d7fb0a3e707343db33af514ed286d03cb427e65ebd5ea9e0dc7244be6161",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/download.mjs": "b707081c48b25b040b216bd83d75d80665851e0ff0187483241a1ff3bb075960",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/http.cjs": "af6bf677f2981feb2b33c895479dc6d4c26d6add4363c90315055f67f33bff71",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/image_info.cjs": "6551ef26a29fb590776fc4dd43c8d825300dbca3e876948c2bc9ab0cd7273f49",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/image_info.mjs": "4c3d579aa119e63062ab2e8220ca35d1c76b5d14232aa5f40ef4fa2d46f8b343",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/pdf_preview.cjs": "f80164a9296b389360d8a307a22742938c586e41985c866efeb89780f97ee4d2",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/pdf_preview.mjs": "0367baa549a16f7edcd9681d96fead2720fee550b9b99d5673276f1abe4f414a",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/read_text.cjs": "2f0402f317243cdbd716a1a126e77681c77715c126d45788c335362d494e6d20",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/read_text.mjs": "0ba927c65355e2fedd8d04a998e9dd0e2b11285ece90c7516783fb6bfc782b35",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/transfer_input.cjs": "cf844e38bea5f505326d8b9639cec8db4653a055255cf931a4b478ae6417fe9e",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/transfer_input.mjs": "bc12a1279cde0c4d61ae8fd5aa975ea5a7be063d1108be4daba76ce550b406b6",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/upload.cjs": "d088ec15e2cd9a7085e317c4d02358a77fe823a3d322c55097e8444f917ec266",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/upload.mjs": "3dc3b2d55c9092a88a70c76f2dfbe3bc98eddb8cd2b201bef76f610d5dad4fa9",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/download.ps1": "60221f4af3812a7ebbf04b41548719e319f444c5fe546a466139da403b1763fb",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/image_info.ps1": "35e904c344fde8021a0fa531cceb26f6c7c09a1d0b5abae8a32ea54879b3a80a",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/upload.ps1": "ec4c076235c0604d71e5034bf9c8b31c10916d77f925f653398c7aa64f5a5aab",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/xml_inspect.ps1": "147711d9981da51f2896fc92605ff3246e80234b43c82779460ec7446e75ac64",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/download.py": "4c5a0c2b06326e27c50b5dca80fad7085608c2e15f0b8723c8935b59ad124b49",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/image_info.py": "414678ae6489d251d27aee43bfeede08e948cc6e3fc4d15f65fd43ac05e3aa93",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/pdf_preview.py": "344e099efbed86cce27ec91239b4e510b0ed3ee8544b882108afc7c215c8db59",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/read_text.py": "bf4e7e4dd2afb9c7759225039c8b9e2470c7ed718932eb5b45ea9b64c44a88f1",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/transfer_input.py": "9b5716c9fa4b684eecca9681e11fb2ab4d3434e5e33182ad8890b8283f67b5b1",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/upload.py": "ac8c46671639a0f0a876a88ba71694a0e922eeb20d047979e52fe65a79b90cd6",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/xml_inspect.py": "04a7a240dc444b8be982c09c6a8323e7a06ebc0f637f5252a462b6db645ee771",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/skill-version.json": "bdb261f88a860eba76dff05647098dc2f0091cf77f0c7edd57151531929c7139",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/SKILL.md": "1f66364efc9c6d69a6bec4359410ec23ef9ee178e79e060e7532c4e5f257c89f",
+    "clients/codex-standalone/plugins/ava-cr-reports/skills/ava-cr-reports/validation-report.md": "4519893d292e5aa65966357bfd0103040a4c5223af2b19a778775d541f2b2bea",
+    "clients/cursor/.cursor-plugin/marketplace.json": "a20665f142a35486cd6c6929f34fa091f2baff81572a5021b4c0a28883cbd6de",
+    "clients/cursor/plugins/ava-cr-reports/mcp.json": "a32adeff3d58697fdc7b88f187aa96201f7d9943c55d505d1580d6221eb409cc",
+    "clients/cursor/plugins/ava-cr-reports/plugin.json": "198653d4d7423c105d4888e2398cd19a2d3262d3068d134e1d647024c88eda95",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/examples/business-cases.md": "b2c0df6e602c868db73da85f287c4415261382332d3e9409d7f692d5c91a84a8",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/examples/command-edit.json": "524c7a544e39366a481957cc75502072719ca1168d3a1e0df13ce5062679162b",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/examples/grouped.json": "c0c142f273a9104d54a74b8df083250f13dd0f7f778db218c33d184df4fd74a2",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/examples/index.md": "065eaa3d4f1fbfd89233d5b7a85935498f8d8552973f1c8a2809f64a938f7ff1",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/examples/label.json": "27ea8ab278ddb5d218587477466a631ed952a6acb86676036f4549b437a0d1d0",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/examples/main-and-subreport.json": "9e1102140ea0909784bb8fa40552082fe6d6a665fe53bf358556bba0c1320aa0",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/examples/replace-column.json": "6b75b56cec393b262f166f68b9401a3338c303f2a51f658344f4521dec29f2e7",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/examples/selected-lines.json": "17079b157301c7157915329003a9a3b406e8e498e98f99b099ca099eaba2fb29",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/examples/sql-and-layout.json": "b7c32e2c1e96567850eae11c45c3b1bdd01186038d92bfc261381d6fe511567b",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/examples/table-and-images.json": "70e1442c20c8abe37ee6f7ee47b8fb6c4a57c531120fee5b3e15812bda7c0f3c",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/package-manifest.json": "469eda4fc161a78a04ae907f34426a76332a2417f63f5666d7d232b3cf099909",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/references/advanced-migration.md": "b47b1a5d1c6db943ac95fa8de97ae4cf75ff9c9aacf26010ee84b83035837828",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/references/analyze.md": "0eba02de23a559ac6de48ee54022845c9163a83a00c236839e2c1c36fe9352a7",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/references/business-inputs.md": "d0a070557b50f216bf0f40aff7069702fccfe6c29db3a933f82d150acf112ab1",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/references/create.md": "5ffeeee39e18c4c240f7abb9a5479fc693e8cc09ab9244abd316ee33db30736a",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/references/data-parameters.md": "65adc20d958dc1e3e0ed27937ecf51ef17404860600087c99ff875db634939ab",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/references/edit.md": "a409ef65e2b523b069632255fcf81fef06052fb98393a2e18248a1909b476ed8",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/references/files-and-runtimes.md": "767757ad23fc5ecae58c24962da7487108085dd7a5400d61938e7e220b5ba399",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/references/layout-print.md": "b439818c3a83ed787a67c4c0da1ddb9b2b6f4244813dfbc5548777088f052c27",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/references/preview-deliver.md": "a3db732712817cbbe7361911b93bc27af5b44f1cecf16ce91d554d4e3ee11499",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/references/recover.md": "b087774f4d53512cae8af38da942d47e247df91d503489abdda58509eb2148f3",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/common.sh": "6c004becb34650a98dd3bf5e90c0f13d5e4c1543e3ca3532e453cdbfd8fe7c4d",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/download.sh": "4f49c37a54dd9b875a917609997083acdbc85c4c6dc435efce2039aadfa79ca6",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/image_info.sh": "d976ce3f5ec2a1b2cf2203837028f06d7f71ce763ca16d0b572ceb79946b0215",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/upload.sh": "762c2ed01db9b74e03569bd2244822be930fbd38059aa455eed8f14ce7bcb142",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/xml_inspect.sh": "6031e0de82f9cc78fe91336d5778c13e4b4f0d92bb69d64c6484b4b765d495cd",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/download.cjs": "3bd1d7fb0a3e707343db33af514ed286d03cb427e65ebd5ea9e0dc7244be6161",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/download.mjs": "b707081c48b25b040b216bd83d75d80665851e0ff0187483241a1ff3bb075960",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/http.cjs": "af6bf677f2981feb2b33c895479dc6d4c26d6add4363c90315055f67f33bff71",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/image_info.cjs": "6551ef26a29fb590776fc4dd43c8d825300dbca3e876948c2bc9ab0cd7273f49",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/image_info.mjs": "4c3d579aa119e63062ab2e8220ca35d1c76b5d14232aa5f40ef4fa2d46f8b343",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/pdf_preview.cjs": "f80164a9296b389360d8a307a22742938c586e41985c866efeb89780f97ee4d2",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/pdf_preview.mjs": "0367baa549a16f7edcd9681d96fead2720fee550b9b99d5673276f1abe4f414a",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/read_text.cjs": "2f0402f317243cdbd716a1a126e77681c77715c126d45788c335362d494e6d20",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/read_text.mjs": "0ba927c65355e2fedd8d04a998e9dd0e2b11285ece90c7516783fb6bfc782b35",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/transfer_input.cjs": "cf844e38bea5f505326d8b9639cec8db4653a055255cf931a4b478ae6417fe9e",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/transfer_input.mjs": "bc12a1279cde0c4d61ae8fd5aa975ea5a7be063d1108be4daba76ce550b406b6",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/upload.cjs": "d088ec15e2cd9a7085e317c4d02358a77fe823a3d322c55097e8444f917ec266",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/upload.mjs": "3dc3b2d55c9092a88a70c76f2dfbe3bc98eddb8cd2b201bef76f610d5dad4fa9",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/download.ps1": "60221f4af3812a7ebbf04b41548719e319f444c5fe546a466139da403b1763fb",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/image_info.ps1": "35e904c344fde8021a0fa531cceb26f6c7c09a1d0b5abae8a32ea54879b3a80a",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/upload.ps1": "ec4c076235c0604d71e5034bf9c8b31c10916d77f925f653398c7aa64f5a5aab",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/xml_inspect.ps1": "147711d9981da51f2896fc92605ff3246e80234b43c82779460ec7446e75ac64",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/download.py": "4c5a0c2b06326e27c50b5dca80fad7085608c2e15f0b8723c8935b59ad124b49",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/image_info.py": "414678ae6489d251d27aee43bfeede08e948cc6e3fc4d15f65fd43ac05e3aa93",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/pdf_preview.py": "344e099efbed86cce27ec91239b4e510b0ed3ee8544b882108afc7c215c8db59",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/read_text.py": "bf4e7e4dd2afb9c7759225039c8b9e2470c7ed718932eb5b45ea9b64c44a88f1",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/transfer_input.py": "9b5716c9fa4b684eecca9681e11fb2ab4d3434e5e33182ad8890b8283f67b5b1",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/upload.py": "ac8c46671639a0f0a876a88ba71694a0e922eeb20d047979e52fe65a79b90cd6",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/xml_inspect.py": "04a7a240dc444b8be982c09c6a8323e7a06ebc0f637f5252a462b6db645ee771",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/skill-version.json": "bdb261f88a860eba76dff05647098dc2f0091cf77f0c7edd57151531929c7139",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/SKILL.md": "1f66364efc9c6d69a6bec4359410ec23ef9ee178e79e060e7532c4e5f257c89f",
+    "clients/cursor/plugins/ava-cr-reports/skills/ava-cr-reports/validation-report.md": "4519893d292e5aa65966357bfd0103040a4c5223af2b19a778775d541f2b2bea",
+    "clients/workbuddy/.codebuddy-plugin/marketplace.json": "d54b20d9f399ed7a9806a89dea73cc007759a995e4f31b77cd50e826f20bcddd",
+    "clients/workbuddy/plugins/ava-cr-reports/.workbuddy-plugin/plugin.json": "3ed3ad6550f41bc47222857464754336aee081ffdd1bdc3a142555c42827da1d",
+    "clients/workbuddy/plugins/ava-cr-reports/mcp.json": "a32adeff3d58697fdc7b88f187aa96201f7d9943c55d505d1580d6221eb409cc",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/examples/business-cases.md": "b2c0df6e602c868db73da85f287c4415261382332d3e9409d7f692d5c91a84a8",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/examples/command-edit.json": "524c7a544e39366a481957cc75502072719ca1168d3a1e0df13ce5062679162b",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/examples/grouped.json": "c0c142f273a9104d54a74b8df083250f13dd0f7f778db218c33d184df4fd74a2",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/examples/index.md": "065eaa3d4f1fbfd89233d5b7a85935498f8d8552973f1c8a2809f64a938f7ff1",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/examples/label.json": "27ea8ab278ddb5d218587477466a631ed952a6acb86676036f4549b437a0d1d0",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/examples/main-and-subreport.json": "9e1102140ea0909784bb8fa40552082fe6d6a665fe53bf358556bba0c1320aa0",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/examples/replace-column.json": "6b75b56cec393b262f166f68b9401a3338c303f2a51f658344f4521dec29f2e7",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/examples/selected-lines.json": "17079b157301c7157915329003a9a3b406e8e498e98f99b099ca099eaba2fb29",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/examples/sql-and-layout.json": "b7c32e2c1e96567850eae11c45c3b1bdd01186038d92bfc261381d6fe511567b",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/examples/table-and-images.json": "70e1442c20c8abe37ee6f7ee47b8fb6c4a57c531120fee5b3e15812bda7c0f3c",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/package-manifest.json": "469eda4fc161a78a04ae907f34426a76332a2417f63f5666d7d232b3cf099909",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/references/advanced-migration.md": "b47b1a5d1c6db943ac95fa8de97ae4cf75ff9c9aacf26010ee84b83035837828",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/references/analyze.md": "0eba02de23a559ac6de48ee54022845c9163a83a00c236839e2c1c36fe9352a7",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/references/business-inputs.md": "d0a070557b50f216bf0f40aff7069702fccfe6c29db3a933f82d150acf112ab1",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/references/create.md": "5ffeeee39e18c4c240f7abb9a5479fc693e8cc09ab9244abd316ee33db30736a",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/references/data-parameters.md": "65adc20d958dc1e3e0ed27937ecf51ef17404860600087c99ff875db634939ab",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/references/edit.md": "a409ef65e2b523b069632255fcf81fef06052fb98393a2e18248a1909b476ed8",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/references/files-and-runtimes.md": "767757ad23fc5ecae58c24962da7487108085dd7a5400d61938e7e220b5ba399",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/references/layout-print.md": "b439818c3a83ed787a67c4c0da1ddb9b2b6f4244813dfbc5548777088f052c27",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/references/preview-deliver.md": "a3db732712817cbbe7361911b93bc27af5b44f1cecf16ce91d554d4e3ee11499",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/references/recover.md": "b087774f4d53512cae8af38da942d47e247df91d503489abdda58509eb2148f3",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/common.sh": "6c004becb34650a98dd3bf5e90c0f13d5e4c1543e3ca3532e453cdbfd8fe7c4d",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/download.sh": "4f49c37a54dd9b875a917609997083acdbc85c4c6dc435efce2039aadfa79ca6",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/image_info.sh": "d976ce3f5ec2a1b2cf2203837028f06d7f71ce763ca16d0b572ceb79946b0215",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/upload.sh": "762c2ed01db9b74e03569bd2244822be930fbd38059aa455eed8f14ce7bcb142",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/xml_inspect.sh": "6031e0de82f9cc78fe91336d5778c13e4b4f0d92bb69d64c6484b4b765d495cd",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/download.cjs": "3bd1d7fb0a3e707343db33af514ed286d03cb427e65ebd5ea9e0dc7244be6161",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/download.mjs": "b707081c48b25b040b216bd83d75d80665851e0ff0187483241a1ff3bb075960",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/http.cjs": "af6bf677f2981feb2b33c895479dc6d4c26d6add4363c90315055f67f33bff71",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/image_info.cjs": "6551ef26a29fb590776fc4dd43c8d825300dbca3e876948c2bc9ab0cd7273f49",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/image_info.mjs": "4c3d579aa119e63062ab2e8220ca35d1c76b5d14232aa5f40ef4fa2d46f8b343",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/pdf_preview.cjs": "f80164a9296b389360d8a307a22742938c586e41985c866efeb89780f97ee4d2",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/pdf_preview.mjs": "0367baa549a16f7edcd9681d96fead2720fee550b9b99d5673276f1abe4f414a",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/read_text.cjs": "2f0402f317243cdbd716a1a126e77681c77715c126d45788c335362d494e6d20",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/read_text.mjs": "0ba927c65355e2fedd8d04a998e9dd0e2b11285ece90c7516783fb6bfc782b35",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/transfer_input.cjs": "cf844e38bea5f505326d8b9639cec8db4653a055255cf931a4b478ae6417fe9e",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/transfer_input.mjs": "bc12a1279cde0c4d61ae8fd5aa975ea5a7be063d1108be4daba76ce550b406b6",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/upload.cjs": "d088ec15e2cd9a7085e317c4d02358a77fe823a3d322c55097e8444f917ec266",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/upload.mjs": "3dc3b2d55c9092a88a70c76f2dfbe3bc98eddb8cd2b201bef76f610d5dad4fa9",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/download.ps1": "60221f4af3812a7ebbf04b41548719e319f444c5fe546a466139da403b1763fb",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/image_info.ps1": "35e904c344fde8021a0fa531cceb26f6c7c09a1d0b5abae8a32ea54879b3a80a",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/upload.ps1": "ec4c076235c0604d71e5034bf9c8b31c10916d77f925f653398c7aa64f5a5aab",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/xml_inspect.ps1": "147711d9981da51f2896fc92605ff3246e80234b43c82779460ec7446e75ac64",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/download.py": "4c5a0c2b06326e27c50b5dca80fad7085608c2e15f0b8723c8935b59ad124b49",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/image_info.py": "414678ae6489d251d27aee43bfeede08e948cc6e3fc4d15f65fd43ac05e3aa93",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/pdf_preview.py": "344e099efbed86cce27ec91239b4e510b0ed3ee8544b882108afc7c215c8db59",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/read_text.py": "bf4e7e4dd2afb9c7759225039c8b9e2470c7ed718932eb5b45ea9b64c44a88f1",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/transfer_input.py": "9b5716c9fa4b684eecca9681e11fb2ab4d3434e5e33182ad8890b8283f67b5b1",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/upload.py": "ac8c46671639a0f0a876a88ba71694a0e922eeb20d047979e52fe65a79b90cd6",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/xml_inspect.py": "04a7a240dc444b8be982c09c6a8323e7a06ebc0f637f5252a462b6db645ee771",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/skill-version.json": "bdb261f88a860eba76dff05647098dc2f0091cf77f0c7edd57151531929c7139",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/SKILL.md": "1f66364efc9c6d69a6bec4359410ec23ef9ee178e79e060e7532c4e5f257c89f",
+    "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/validation-report.md": "4519893d292e5aa65966357bfd0103040a4c5223af2b19a778775d541f2b2bea",
+    "plugins/ava-cr-reports/.app.json": "ad4f10888bb35c1ff7354b447022593f6b36f4e4769cb295397e4675aebe8ebe",
+    "plugins/ava-cr-reports/.codex-plugin/plugin.json": "5d5b8984f31a0ccfafe80db3f2eab69db4e8ac4b2594bed5d4b6de86eebe357e",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/examples/business-cases.md": "b2c0df6e602c868db73da85f287c4415261382332d3e9409d7f692d5c91a84a8",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/examples/command-edit.json": "524c7a544e39366a481957cc75502072719ca1168d3a1e0df13ce5062679162b",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/examples/grouped.json": "c0c142f273a9104d54a74b8df083250f13dd0f7f778db218c33d184df4fd74a2",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/examples/index.md": "065eaa3d4f1fbfd89233d5b7a85935498f8d8552973f1c8a2809f64a938f7ff1",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/examples/label.json": "27ea8ab278ddb5d218587477466a631ed952a6acb86676036f4549b437a0d1d0",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/examples/main-and-subreport.json": "9e1102140ea0909784bb8fa40552082fe6d6a665fe53bf358556bba0c1320aa0",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/examples/replace-column.json": "6b75b56cec393b262f166f68b9401a3338c303f2a51f658344f4521dec29f2e7",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/examples/selected-lines.json": "17079b157301c7157915329003a9a3b406e8e498e98f99b099ca099eaba2fb29",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/examples/sql-and-layout.json": "b7c32e2c1e96567850eae11c45c3b1bdd01186038d92bfc261381d6fe511567b",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/examples/table-and-images.json": "70e1442c20c8abe37ee6f7ee47b8fb6c4a57c531120fee5b3e15812bda7c0f3c",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/package-manifest.json": "469eda4fc161a78a04ae907f34426a76332a2417f63f5666d7d232b3cf099909",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/references/advanced-migration.md": "b47b1a5d1c6db943ac95fa8de97ae4cf75ff9c9aacf26010ee84b83035837828",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/references/analyze.md": "0eba02de23a559ac6de48ee54022845c9163a83a00c236839e2c1c36fe9352a7",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/references/business-inputs.md": "d0a070557b50f216bf0f40aff7069702fccfe6c29db3a933f82d150acf112ab1",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/references/create.md": "5ffeeee39e18c4c240f7abb9a5479fc693e8cc09ab9244abd316ee33db30736a",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/references/data-parameters.md": "65adc20d958dc1e3e0ed27937ecf51ef17404860600087c99ff875db634939ab",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/references/edit.md": "a409ef65e2b523b069632255fcf81fef06052fb98393a2e18248a1909b476ed8",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/references/files-and-runtimes.md": "767757ad23fc5ecae58c24962da7487108085dd7a5400d61938e7e220b5ba399",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/references/layout-print.md": "b439818c3a83ed787a67c4c0da1ddb9b2b6f4244813dfbc5548777088f052c27",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/references/preview-deliver.md": "a3db732712817cbbe7361911b93bc27af5b44f1cecf16ce91d554d4e3ee11499",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/references/recover.md": "b087774f4d53512cae8af38da942d47e247df91d503489abdda58509eb2148f3",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/common.sh": "6c004becb34650a98dd3bf5e90c0f13d5e4c1543e3ca3532e453cdbfd8fe7c4d",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/download.sh": "4f49c37a54dd9b875a917609997083acdbc85c4c6dc435efce2039aadfa79ca6",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/image_info.sh": "d976ce3f5ec2a1b2cf2203837028f06d7f71ce763ca16d0b572ceb79946b0215",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/upload.sh": "762c2ed01db9b74e03569bd2244822be930fbd38059aa455eed8f14ce7bcb142",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/macos/xml_inspect.sh": "6031e0de82f9cc78fe91336d5778c13e4b4f0d92bb69d64c6484b4b765d495cd",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/download.cjs": "3bd1d7fb0a3e707343db33af514ed286d03cb427e65ebd5ea9e0dc7244be6161",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/download.mjs": "b707081c48b25b040b216bd83d75d80665851e0ff0187483241a1ff3bb075960",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/http.cjs": "af6bf677f2981feb2b33c895479dc6d4c26d6add4363c90315055f67f33bff71",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/image_info.cjs": "6551ef26a29fb590776fc4dd43c8d825300dbca3e876948c2bc9ab0cd7273f49",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/image_info.mjs": "4c3d579aa119e63062ab2e8220ca35d1c76b5d14232aa5f40ef4fa2d46f8b343",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/pdf_preview.cjs": "f80164a9296b389360d8a307a22742938c586e41985c866efeb89780f97ee4d2",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/pdf_preview.mjs": "0367baa549a16f7edcd9681d96fead2720fee550b9b99d5673276f1abe4f414a",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/read_text.cjs": "2f0402f317243cdbd716a1a126e77681c77715c126d45788c335362d494e6d20",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/read_text.mjs": "0ba927c65355e2fedd8d04a998e9dd0e2b11285ece90c7516783fb6bfc782b35",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/transfer_input.cjs": "cf844e38bea5f505326d8b9639cec8db4653a055255cf931a4b478ae6417fe9e",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/transfer_input.mjs": "bc12a1279cde0c4d61ae8fd5aa975ea5a7be063d1108be4daba76ce550b406b6",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/upload.cjs": "d088ec15e2cd9a7085e317c4d02358a77fe823a3d322c55097e8444f917ec266",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/node/upload.mjs": "3dc3b2d55c9092a88a70c76f2dfbe3bc98eddb8cd2b201bef76f610d5dad4fa9",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/download.ps1": "60221f4af3812a7ebbf04b41548719e319f444c5fe546a466139da403b1763fb",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/image_info.ps1": "35e904c344fde8021a0fa531cceb26f6c7c09a1d0b5abae8a32ea54879b3a80a",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/upload.ps1": "ec4c076235c0604d71e5034bf9c8b31c10916d77f925f653398c7aa64f5a5aab",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/xml_inspect.ps1": "147711d9981da51f2896fc92605ff3246e80234b43c82779460ec7446e75ac64",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/download.py": "4c5a0c2b06326e27c50b5dca80fad7085608c2e15f0b8723c8935b59ad124b49",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/image_info.py": "414678ae6489d251d27aee43bfeede08e948cc6e3fc4d15f65fd43ac05e3aa93",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/pdf_preview.py": "344e099efbed86cce27ec91239b4e510b0ed3ee8544b882108afc7c215c8db59",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/read_text.py": "bf4e7e4dd2afb9c7759225039c8b9e2470c7ed718932eb5b45ea9b64c44a88f1",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/transfer_input.py": "9b5716c9fa4b684eecca9681e11fb2ab4d3434e5e33182ad8890b8283f67b5b1",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/upload.py": "ac8c46671639a0f0a876a88ba71694a0e922eeb20d047979e52fe65a79b90cd6",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/scripts/python/xml_inspect.py": "04a7a240dc444b8be982c09c6a8323e7a06ebc0f637f5252a462b6db645ee771",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/skill-version.json": "bdb261f88a860eba76dff05647098dc2f0091cf77f0c7edd57151531929c7139",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/SKILL.md": "1f66364efc9c6d69a6bec4359410ec23ef9ee178e79e060e7532c4e5f257c89f",
+    "plugins/ava-cr-reports/skills/ava-cr-reports/validation-report.md": "4519893d292e5aa65966357bfd0103040a4c5223af2b19a778775d541f2b2bea",
+    "sources/ava-cr-reports/skills/ava-cr-reports/examples/business-cases.md": "b2c0df6e602c868db73da85f287c4415261382332d3e9409d7f692d5c91a84a8",
+    "sources/ava-cr-reports/skills/ava-cr-reports/examples/command-edit.json": "524c7a544e39366a481957cc75502072719ca1168d3a1e0df13ce5062679162b",
+    "sources/ava-cr-reports/skills/ava-cr-reports/examples/grouped.json": "c0c142f273a9104d54a74b8df083250f13dd0f7f778db218c33d184df4fd74a2",
+    "sources/ava-cr-reports/skills/ava-cr-reports/examples/index.md": "065eaa3d4f1fbfd89233d5b7a85935498f8d8552973f1c8a2809f64a938f7ff1",
+    "sources/ava-cr-reports/skills/ava-cr-reports/examples/label.json": "27ea8ab278ddb5d218587477466a631ed952a6acb86676036f4549b437a0d1d0",
+    "sources/ava-cr-reports/skills/ava-cr-reports/examples/main-and-subreport.json": "9e1102140ea0909784bb8fa40552082fe6d6a665fe53bf358556bba0c1320aa0",
+    "sources/ava-cr-reports/skills/ava-cr-reports/examples/replace-column.json": "6b75b56cec393b262f166f68b9401a3338c303f2a51f658344f4521dec29f2e7",
+    "sources/ava-cr-reports/skills/ava-cr-reports/examples/selected-lines.json": "17079b157301c7157915329003a9a3b406e8e498e98f99b099ca099eaba2fb29",
+    "sources/ava-cr-reports/skills/ava-cr-reports/examples/sql-and-layout.json": "b7c32e2c1e96567850eae11c45c3b1bdd01186038d92bfc261381d6fe511567b",
+    "sources/ava-cr-reports/skills/ava-cr-reports/examples/table-and-images.json": "70e1442c20c8abe37ee6f7ee47b8fb6c4a57c531120fee5b3e15812bda7c0f3c",
+    "sources/ava-cr-reports/skills/ava-cr-reports/package-manifest.json": "469eda4fc161a78a04ae907f34426a76332a2417f63f5666d7d232b3cf099909",
+    "sources/ava-cr-reports/skills/ava-cr-reports/references/advanced-migration.md": "b47b1a5d1c6db943ac95fa8de97ae4cf75ff9c9aacf26010ee84b83035837828",
+    "sources/ava-cr-reports/skills/ava-cr-reports/references/analyze.md": "0eba02de23a559ac6de48ee54022845c9163a83a00c236839e2c1c36fe9352a7",
+    "sources/ava-cr-reports/skills/ava-cr-reports/references/business-inputs.md": "d0a070557b50f216bf0f40aff7069702fccfe6c29db3a933f82d150acf112ab1",
+    "sources/ava-cr-reports/skills/ava-cr-reports/references/create.md": "5ffeeee39e18c4c240f7abb9a5479fc693e8cc09ab9244abd316ee33db30736a",
+    "sources/ava-cr-reports/skills/ava-cr-reports/references/data-parameters.md": "65adc20d958dc1e3e0ed27937ecf51ef17404860600087c99ff875db634939ab",
+    "sources/ava-cr-reports/skills/ava-cr-reports/references/edit.md": "a409ef65e2b523b069632255fcf81fef06052fb98393a2e18248a1909b476ed8",
+    "sources/ava-cr-reports/skills/ava-cr-reports/references/files-and-runtimes.md": "767757ad23fc5ecae58c24962da7487108085dd7a5400d61938e7e220b5ba399",
+    "sources/ava-cr-reports/skills/ava-cr-reports/references/layout-print.md": "b439818c3a83ed787a67c4c0da1ddb9b2b6f4244813dfbc5548777088f052c27",
+    "sources/ava-cr-reports/skills/ava-cr-reports/references/preview-deliver.md": "a3db732712817cbbe7361911b93bc27af5b44f1cecf16ce91d554d4e3ee11499",
+    "sources/ava-cr-reports/skills/ava-cr-reports/references/recover.md": "b087774f4d53512cae8af38da942d47e247df91d503489abdda58509eb2148f3",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/macos/common.sh": "6c004becb34650a98dd3bf5e90c0f13d5e4c1543e3ca3532e453cdbfd8fe7c4d",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/macos/download.sh": "4f49c37a54dd9b875a917609997083acdbc85c4c6dc435efce2039aadfa79ca6",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/macos/image_info.sh": "d976ce3f5ec2a1b2cf2203837028f06d7f71ce763ca16d0b572ceb79946b0215",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/macos/upload.sh": "762c2ed01db9b74e03569bd2244822be930fbd38059aa455eed8f14ce7bcb142",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/macos/xml_inspect.sh": "6031e0de82f9cc78fe91336d5778c13e4b4f0d92bb69d64c6484b4b765d495cd",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/node/download.cjs": "3bd1d7fb0a3e707343db33af514ed286d03cb427e65ebd5ea9e0dc7244be6161",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/node/download.mjs": "b707081c48b25b040b216bd83d75d80665851e0ff0187483241a1ff3bb075960",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/node/http.cjs": "af6bf677f2981feb2b33c895479dc6d4c26d6add4363c90315055f67f33bff71",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/node/image_info.cjs": "6551ef26a29fb590776fc4dd43c8d825300dbca3e876948c2bc9ab0cd7273f49",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/node/image_info.mjs": "4c3d579aa119e63062ab2e8220ca35d1c76b5d14232aa5f40ef4fa2d46f8b343",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/node/pdf_preview.cjs": "f80164a9296b389360d8a307a22742938c586e41985c866efeb89780f97ee4d2",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/node/pdf_preview.mjs": "0367baa549a16f7edcd9681d96fead2720fee550b9b99d5673276f1abe4f414a",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/node/read_text.cjs": "2f0402f317243cdbd716a1a126e77681c77715c126d45788c335362d494e6d20",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/node/read_text.mjs": "0ba927c65355e2fedd8d04a998e9dd0e2b11285ece90c7516783fb6bfc782b35",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/node/transfer_input.cjs": "cf844e38bea5f505326d8b9639cec8db4653a055255cf931a4b478ae6417fe9e",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/node/transfer_input.mjs": "bc12a1279cde0c4d61ae8fd5aa975ea5a7be063d1108be4daba76ce550b406b6",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/node/upload.cjs": "d088ec15e2cd9a7085e317c4d02358a77fe823a3d322c55097e8444f917ec266",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/node/upload.mjs": "3dc3b2d55c9092a88a70c76f2dfbe3bc98eddb8cd2b201bef76f610d5dad4fa9",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/download.ps1": "60221f4af3812a7ebbf04b41548719e319f444c5fe546a466139da403b1763fb",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/image_info.ps1": "35e904c344fde8021a0fa531cceb26f6c7c09a1d0b5abae8a32ea54879b3a80a",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/upload.ps1": "ec4c076235c0604d71e5034bf9c8b31c10916d77f925f653398c7aa64f5a5aab",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/powershell/xml_inspect.ps1": "147711d9981da51f2896fc92605ff3246e80234b43c82779460ec7446e75ac64",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/python/download.py": "4c5a0c2b06326e27c50b5dca80fad7085608c2e15f0b8723c8935b59ad124b49",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/python/image_info.py": "414678ae6489d251d27aee43bfeede08e948cc6e3fc4d15f65fd43ac05e3aa93",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/python/pdf_preview.py": "344e099efbed86cce27ec91239b4e510b0ed3ee8544b882108afc7c215c8db59",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/python/read_text.py": "bf4e7e4dd2afb9c7759225039c8b9e2470c7ed718932eb5b45ea9b64c44a88f1",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/python/transfer_input.py": "9b5716c9fa4b684eecca9681e11fb2ab4d3434e5e33182ad8890b8283f67b5b1",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/python/upload.py": "ac8c46671639a0f0a876a88ba71694a0e922eeb20d047979e52fe65a79b90cd6",
+    "sources/ava-cr-reports/skills/ava-cr-reports/scripts/python/xml_inspect.py": "04a7a240dc444b8be982c09c6a8323e7a06ebc0f637f5252a462b6db645ee771",
+    "sources/ava-cr-reports/skills/ava-cr-reports/skill-version.json": "bdb261f88a860eba76dff05647098dc2f0091cf77f0c7edd57151531929c7139",
+    "sources/ava-cr-reports/skills/ava-cr-reports/SKILL.md": "1f66364efc9c6d69a6bec4359410ec23ef9ee178e79e060e7532c4e5f257c89f",
+    "sources/ava-cr-reports/skills/ava-cr-reports/validation-report.md": "4519893d292e5aa65966357bfd0103040a4c5223af2b19a778775d541f2b2bea",
+    "sources/ava-cr-reports/source-manifest.json": "96945b8f100f6dbf57b4a8a811f1af7d6c165bfb76825320e74fe5744066fcfb",
+    "sources/ava-cr-reports/templates/claude-code/.claude-plugin/plugin.json": "b46dcfd2ac9a21e1aed8d7afcaccf494a5e948c0c178874df61ce2e6fc9ab8ab",
+    "sources/ava-cr-reports/templates/claude-code/.mcp.json": "353f02846a0bdd99fb4bfb892787ac9b78c48b3b55310c8116c619a0bd59d488",
+    "sources/ava-cr-reports/templates/codex-standalone/mcp.json": "c080d0702a4de743587aef86dbe071c7eede923aafdef2c931f2b3fe3e92df87",
+    "sources/ava-cr-reports/templates/codex-standalone/plugin.json": "4ab420ae4c938bff8ccb080f00311a9672e72fe440ba9d918e7d1379fd8bae36",
+    "sources/ava-cr-reports/templates/cursor/mcp.json": "a32adeff3d58697fdc7b88f187aa96201f7d9943c55d505d1580d6221eb409cc",
+    "sources/ava-cr-reports/templates/cursor/plugin.json": "af6fbb27358e2dcd05dbb10271095ead6a46694515dc0c6a77e2b92a58fefe19",
+    "sources/ava-cr-reports/templates/openai-workspace/.app.json": "ad4f10888bb35c1ff7354b447022593f6b36f4e4769cb295397e4675aebe8ebe",
+    "sources/ava-cr-reports/templates/openai-workspace/.codex-plugin/plugin.json": "f9e4284a418ff2833554bb8fb3d797e12372a48821cd272534f646fb03187190",
+    "sources/ava-cr-reports/templates/workbuddy/.workbuddy-plugin/plugin.json": "b46dcfd2ac9a21e1aed8d7afcaccf494a5e948c0c178874df61ce2e6fc9ab8ab",
+    "sources/ava-cr-reports/templates/workbuddy/mcp.json": "a32adeff3d58697fdc7b88f187aa96201f7d9943c55d505d1580d6221eb409cc"
+  }
+}

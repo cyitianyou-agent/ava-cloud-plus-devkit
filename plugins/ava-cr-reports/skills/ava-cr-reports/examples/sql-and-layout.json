@@ -1,0 +1,14 @@
+{
+  "contextId": "33333333-3333-4333-8333-333333333333",
+  "requestId": "44444444-4444-4444-8444-000000000002",
+  "actions": [
+    {
+      "action": "replaceColumn",
+      "scope": "main",
+      "target": "QtyValue",
+      "header": "QtyTitle",
+      "field": "{Command.ClosedQty}",
+      "text": "已清数量"
+    }
+  ]
+}

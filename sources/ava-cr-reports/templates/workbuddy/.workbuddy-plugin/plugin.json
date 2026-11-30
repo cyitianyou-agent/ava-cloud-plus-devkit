@@ -1,0 +1,8 @@
+{
+  "name": "ava-cr-reports",
+  "version": "__MARKETPLACE_VERSION__",
+  "description": "分析、生成、修改和预览 Crystal Reports 报表，交付 RPT 或 PDF。",
+  "author": {
+    "name": "AVA"
+  }
+}

@@ -61,14 +61,19 @@ def bumpVersion(root: Path, version: str) -> None:
         raise ValueError("无法更新无效插件树: " + "; ".join(errors))
     versionPath, manifestFiles = collectFiles(root)
     versionPath.read_text(encoding="utf-8")
-    serialized: dict[Path, str] = {}
+    serialized: dict[Path, str | bytes] = {}
     for manifestPath in manifestFiles:
         manifest = json.loads(manifestPath.read_text(encoding="utf-8"))
         manifest["version"] = version
         serialized[manifestPath] = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
     serialized[versionPath] = version + "\n"
+    # CR 各宿主清单必须从来源模板同步渲染，不能只修改主插件版本。
+    import cr_distribution
+    distribution = cr_distribution.versionOutputs(root, version)
+    for path, data in distribution.items():
+        serialized[root / path] = data
     for path, content in serialized.items():
-        path.write_text(content, encoding="utf-8")
+        path.write_bytes(content if isinstance(content, bytes) else content.encode("utf-8"))
 
 
 def main() -> None:

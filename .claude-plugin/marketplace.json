@@ -1,0 +1,12 @@
+{
+  "name": "ava-cr-claude-code",
+  "plugins": [
+    {
+      "name": "ava-cr-reports",
+      "source": "./clients/claude-code/plugins/ava-cr-reports"
+    }
+  ],
+  "owner": {
+    "name": "AVA"
+  }
+}
