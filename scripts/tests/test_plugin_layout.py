@@ -9,7 +9,7 @@ import bump_version
 import validate
 import cr_distribution
 import package_release
-from cr_fixture import createArchive
+from cr_fixture import createSource
 
 
 class PluginLayoutTests(unittest.TestCase):
@@ -39,7 +39,7 @@ class PluginLayoutTests(unittest.TestCase):
         # 第三插件由虚构交接包导入，验证生产相同的来源和宿主一致性门禁。
         import shutil
         shutil.rmtree(self.root / "plugins/ava-cr-reports")
-        cr_distribution.importSource(self.root, createArchive(self.root))
+        cr_distribution.importSource(self.root, createSource(self.root))
 
     def tearDown(self):
         self.tempDir.cleanup()

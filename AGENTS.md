@@ -14,7 +14,7 @@
 - `VERSION`：市场统一发布版本；必须与所有插件 manifest 中的 `version` 一致。
 - `CHANGELOG.md`：所有用户可见变更的版本记录。
 - `docs/`：安装、更新、维护和发布说明。
-- `sources/ava-cr-reports/`：可信 crtools 交接包与 provenance；禁止手改受管源文件及渲染结果，使用导入器更新。
+- `sources/ava-cr-reports/`：可信 crtools 交接目录的内容与 provenance；禁止手改受管源文件及渲染结果，使用目录同步脚本更新。
 - `clients/<host>/`：AVA CR 独立客户端产物与各自索引；根工作区市场不登记这些直连变体。
 
 ## 修改约束

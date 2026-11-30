@@ -4,15 +4,17 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-30
+
 ### Added
 
 - 独立 `ava-cr-reports` 插件，工作区引用已注册 AVA CR 应用，配套独立 Codex、Claude Code、WorkBuddy、Cursor 客户端目录与 Skill 分发。
-- 主仓 ZIP 导入、逐文件摘要校验、来源 provenance、受管内容漂移检查及统一市场版本渲染。
+- 主仓本地目录同步、逐文件摘要校验、来源 provenance、受管内容漂移检查及统一市场版本渲染。
 - Release 附件打包：插件 ZIP、客户端 ZIP、独立 Skill ZIP、来源记录与 SHA256SUMS。
 
 ### Changed
 
-- 市场保留原有身份并增加第三项；版本、校验、测试和发布工作流覆盖新增分发，当前不升版。
+- 市场保留原有身份并增加第三项。版本、校验、测试和发布工作流覆盖新增分发。
 
 ## [0.3.0] - 2026-09-11
 
@@ -65,7 +67,8 @@
 - 安装、更新、贡献、安全与发布文档。
 - 本地校验、语义化版本更新和 GitHub Actions 工作流。
 
-[Unreleased]: https://github.com/cyitianyou-agent/ava-cloud-plus-devkit/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/cyitianyou-agent/ava-cloud-plus-devkit/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/cyitianyou-agent/ava-cloud-plus-devkit/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/cyitianyou-agent/ava-cloud-plus-devkit/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/cyitianyou-agent/ava-cloud-plus-devkit/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/cyitianyou-agent/ava-cloud-plus-devkit/releases/tag/v0.1.0

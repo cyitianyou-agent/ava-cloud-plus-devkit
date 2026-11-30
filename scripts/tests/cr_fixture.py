@@ -1,13 +1,11 @@
 """测试专用的虚构来源；只写测试临时目录，不代表实际已注册应用。"""
 
-import json
-import zipfile
 from pathlib import Path
 
 import cr_distribution as distribution
 
 
-def createArchive(root: Path) -> Path:
+def createSource(root: Path) -> Path:
     files = {"skills/ava-cr-reports/SKILL.md": b"---\nname: ava-cr-reports\ndescription: Test only\n---\n"}
     for host in distribution.hosts:
         manifestPath = {
@@ -32,9 +30,10 @@ def createArchive(root: Path) -> Path:
                 "platformVersion": "1.0.0", "skillVersion": "2.0.0", "catalogRevision": "c" * 64,
                 "toolInputsSha256": "b" * 64,
                 "files": [{"path": path, "size": len(data), "sha256": distribution.digest(data)} for path, data in files.items()]}
-    path = root / "source.zip"
-    with zipfile.ZipFile(path, "w") as archive:
-        for name, data in files.items():
-            archive.writestr(name, data)
-        archive.writestr("source-manifest.json", json.dumps(manifest))
+    path = root / "input"
+    for name, data in files.items():
+        target = path / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    (path / "source-manifest.json").write_bytes(distribution.encodeJson(manifest))
     return path

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""导入可核验的 CR 源包，并从同一来源生成各宿主的独立分发目录。"""
+"""从可核验的 CR 来源目录生成各宿主的独立分发目录。"""
 
 from __future__ import annotations
 
@@ -8,7 +8,6 @@ import hashlib
 import json
 import re
 import stat
-import zipfile
 from pathlib import Path, PurePosixPath
 
 
@@ -35,7 +34,7 @@ def digest(data: bytes) -> str:
 
 
 def safePath(value: str) -> str:
-    """拒绝 Windows 特殊路径、大小写碰撞的基础单位及 ZIP 路径穿越。"""
+    """只接受可安全用于各宿主的相对路径。"""
     if not isinstance(value, str) or not value or any(char in value for char in '\\:<>"|?*') or any(ord(char) < 32 for char in value):
         raise ValueError(f"不安全路径: {value!r}")
     parts = value.split("/")
@@ -51,7 +50,7 @@ def safePath(value: str) -> str:
 
 
 def verifySource(manifest: dict, files: dict[str, bytes]) -> None:
-    """内容摘要不能证明发布者身份；导入者仍需从可信主仓取得源包。"""
+    """核对可信主仓交接目录的完整内容与清单。"""
     if not isinstance(manifest, dict) or manifest.get("formatVersion") != 1 or manifest.get("name") != "ava-cr-reports":
         raise ValueError("不支持的来源清单")
     for key in ("sourceCommit", "platformVersion", "skillVersion", "catalogRevision", "toolInputsSha256"):
@@ -75,7 +74,7 @@ def verifySource(manifest: dict, files: dict[str, bytes]) -> None:
         seen.add(path.casefold())
         declared[path] = row
     if set(declared) != set(files):
-        raise ValueError("ZIP 文件与来源清单不完全一致")
+        raise ValueError("目录文件与来源清单不完全一致")
     for path, data in files.items():
         row = declared[path]
         if type(row.get("size")) is not int or row["size"] != len(data) or row.get("sha256") != digest(data):
@@ -93,29 +92,48 @@ def verifySource(manifest: dict, files: dict[str, bytes]) -> None:
             raise ValueError(f"缺少宿主模板: {host}")
 
 
-def readArchive(path: Path) -> tuple[dict, dict[str, bytes]]:
-    """先在内存完整校验，不调用 extractall，不在校验失败时写目标文件。"""
+def sourceTreeDigest(manifest: dict) -> str:
+    """对按路径排序的清单求摘要，忽略原始 JSON 的空白和字段顺序。"""
+    rows = [{key: row[key] for key in ("path", "size", "sha256")} for row in manifest["files"]]
+    rows.sort(key=lambda row: row["path"])
+    canonical = json.dumps(rows, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return digest(canonical.encode("utf-8"))
+
+
+def readSource(path: Path) -> tuple[dict, dict[str, bytes]]:
+    """逐层检查普通目录和文件，避免越过符号链接、junction 或其他重解析点。"""
+    info = path.lstat()
+    reparse = getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+    if not stat.S_ISDIR(info.st_mode) or reparse:
+        raise ValueError("来源必须是普通目录")
     files = {}
     seen = set()
     total = 0
-    with zipfile.ZipFile(path) as archive:
-        if len(archive.infolist()) > 10000:
-            raise ValueError("ZIP 文件数量过大")
-        for info in archive.infolist():
-            name = info.filename.rstrip("/") if info.is_dir() else info.filename
-            safePath(name)
+    pending = [path]
+    while pending:
+        for target in pending.pop().iterdir():
+            name = safePath(target.relative_to(path).as_posix())
             if name.casefold() in seen:
-                raise ValueError(f"ZIP 大小写重复路径: {name}")
+                raise ValueError(f"来源大小写重复路径: {name}")
             seen.add(name.casefold())
-            mode = info.external_attr >> 16
-            if stat.S_ISLNK(mode) or (stat.S_IFMT(mode) not in (0, stat.S_IFREG, stat.S_IFDIR)):
-                raise ValueError(f"ZIP 不允许链接或特殊文件: {name}")
-            if info.is_dir():
+            if len(seen) > 10000:
+                raise ValueError("来源目录条目过多")
+            info = target.lstat()
+            reparse = getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+            if reparse or not (stat.S_ISDIR(info.st_mode) or stat.S_ISREG(info.st_mode)):
+                raise ValueError(f"来源不允许链接或特殊文件: {name}")
+            if stat.S_ISDIR(info.st_mode):
+                pending.append(target)
                 continue
-            total += info.file_size
-            if total > 64 * 1024 * 1024 or info.file_size > 16 * 1024 * 1024:
-                raise ValueError("ZIP 解压大小超限")
-            files[name] = archive.read(info)
+            limit = min(16 * 1024 * 1024, 64 * 1024 * 1024 - total)
+            if info.st_size > limit:
+                raise ValueError("来源文件大小超限")
+            with target.open("rb") as stream:
+                data = stream.read(limit + 1)
+            if len(data) > limit:
+                raise ValueError("来源文件大小超限")
+            total += len(data)
+            files[name] = data
     try:
         manifest = json.loads(files.pop("source-manifest.json"))
     except (KeyError, json.JSONDecodeError) as error:
@@ -217,8 +235,8 @@ def writeFiles(root: Path, output: dict[Path, bytes], previous: set[str]) -> Non
         (root / safePath(name)).unlink(missing_ok=True)
 
 
-def importSource(root: Path, archivePath: Path) -> None:
-    manifest, files = readArchive(archivePath)
+def importSource(root: Path, inputDir: Path) -> None:
+    manifest, files = readSource(inputDir)
     version = (root / "VERSION").read_text(encoding="utf-8").strip()
     output = render(root, files, version)
     output.update({sourceDir / path: data for path, data in files.items()})
@@ -240,7 +258,7 @@ def importSource(root: Path, archivePath: Path) -> None:
         if target.exists() and path.as_posix() not in previous:
             raise ValueError(f"不覆盖未登记文件: {path}")
     provenance = {
-        "sourceZipSha256": digest(archivePath.read_bytes()),
+        "sourceTreeSha256": sourceTreeDigest(manifest),
         "source": manifest,
         "managedFiles": {path.as_posix(): digest(data) for path, data in sorted(output.items())},
     }
@@ -251,14 +269,16 @@ def importSource(root: Path, archivePath: Path) -> None:
 def validateDistribution(root: Path) -> list[str]:
     provenancePath = root / sourceDir / "provenance.json"
     if not provenancePath.exists():
-        return ["缺少 CR 来源 provenance，先导入可信交接包"]
+        return ["缺少 CR 来源 provenance，先导入可信交接目录"]
     try:
         provenance = json.loads(provenancePath.read_text(encoding="utf-8"))
-        if not re.fullmatch(r"[a-f0-9]{64}", provenance.get("sourceZipSha256", "")):
-            raise ValueError("源 ZIP 摘要无效")
         manifest = provenance["source"]
+        if json.loads((root / sourceDir / "source-manifest.json").read_bytes()) != manifest:
+            raise ValueError("来源清单与 provenance 不一致")
         files = {row["path"]: (root / sourceDir / safePath(row["path"])).read_bytes() for row in manifest["files"]}
         verifySource(manifest, files)
+        if provenance.get("sourceTreeSha256") != sourceTreeDigest(manifest):
+            raise ValueError("来源目录摘要不一致，请从可信来源目录重新导入")
         version = (root / "VERSION").read_text(encoding="utf-8").strip()
         expected = render(root, files, version)
         errors = []
@@ -297,12 +317,12 @@ def versionOutputs(root: Path, version: str) -> dict[Path, bytes]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("archive", type=Path)
-    parser.add_argument("--sha256", help="从可信交接渠道取得的源 ZIP SHA-256")
+    parser.add_argument("sourceDirectory", type=Path)
     args = parser.parse_args()
-    if args.sha256 and digest(args.archive.read_bytes()) != args.sha256.lower():
-        parser.error("ZIP 与预期 SHA-256 不一致")
-    importSource(repoDir, args.archive)
+    try:
+        importSource(repoDir, args.sourceDirectory)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(str(error))
     print("Imported verified ava-cr-reports source; review git diff before committing.")
 
 

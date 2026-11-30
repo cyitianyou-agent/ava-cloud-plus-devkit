@@ -2,12 +2,11 @@ import json
 import sys
 import tempfile
 import unittest
-import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
 import cr_distribution as distribution
-from cr_fixture import createArchive
+from cr_fixture import createSource
 
 
 class DistributionTests(unittest.TestCase):
@@ -16,10 +15,10 @@ class DistributionTests(unittest.TestCase):
         self.addCleanup(self.tempDir.cleanup)
         self.root = Path(self.tempDir.name)
         (self.root / "VERSION").write_text("0.3.0", encoding="utf-8")
-        self.archive = createArchive(self.root)
+        self.source = createSource(self.root)
 
     def test_import_and_drift(self):
-        distribution.importSource(self.root, self.archive)
+        distribution.importSource(self.root, self.source)
         self.assertEqual(distribution.validateDistribution(self.root), [])
         workspace = self.root / "plugins/ava-cr-reports"
         self.assertTrue((workspace / ".app.json").exists())
@@ -27,49 +26,55 @@ class DistributionTests(unittest.TestCase):
         (workspace / "skills/ava-cr-reports/SKILL.md").write_text("manual edit", encoding="utf-8")
         self.assertTrue(distribution.validateDistribution(self.root))
         with self.assertRaises(ValueError):
-            distribution.importSource(self.root, self.archive)
+            distribution.importSource(self.root, self.source)
 
-    def test_reject_zip_traversal_before_writes(self):
-        with zipfile.ZipFile(self.archive, "a") as archive:
-            archive.writestr("../outside.txt", "unsafe")
+    def test_reject_manifest_traversal_before_writes(self):
+        path = self.source / "source-manifest.json"
+        manifest = json.loads(path.read_bytes())
+        manifest["files"][0]["path"] = "../outside.txt"
+        path.write_bytes(distribution.encodeJson(manifest))
         with self.assertRaises(ValueError):
-            distribution.importSource(self.root, self.archive)
+            distribution.importSource(self.root, self.source)
         self.assertFalse((self.root / "plugins").exists())
 
     def test_reject_unlisted_file(self):
-        with zipfile.ZipFile(self.archive, "a") as archive:
-            archive.writestr("extra.txt", "unlisted")
+        (self.source / "extra.txt").write_bytes(b"unlisted")
         with self.assertRaises(ValueError):
-            distribution.readArchive(self.archive)
+            distribution.readSource(self.source)
 
-    def test_reject_symlink_and_case_collision(self):
-        info = zipfile.ZipInfo("templates/cursor/link")
-        info.create_system = 3
-        info.external_attr = 0o120777 << 16
-        with zipfile.ZipFile(self.archive, "a") as archive:
-            archive.writestr(info, "../../outside")
+    def test_reject_source_symlink(self):
+        try:
+            (self.source / "templates/cursor/link").symlink_to(self.root, target_is_directory=True)
+        except (OSError, NotImplementedError) as error:
+            self.skipTest(str(error))
         with self.assertRaises(ValueError):
-            distribution.readArchive(self.archive)
-        self.archive = createArchive(self.root)
-        with zipfile.ZipFile(self.archive, "a") as archive:
-            archive.writestr("skills/ava-cr-reports/skill.md", "duplicate")
-        with self.assertRaises(ValueError):
-            distribution.readArchive(self.archive)
+            distribution.readSource(self.source)
 
     def test_reject_wrong_hash_and_unknown_version_field(self):
-        manifest, files = distribution.readArchive(self.archive)
+        manifest, files = distribution.readSource(self.source)
         files["skills/ava-cr-reports/SKILL.md"] += b"changed"
         with self.assertRaises(ValueError):
             distribution.verifySource(manifest, files)
-        manifest, files = distribution.readArchive(self.archive)
+        manifest, files = distribution.readSource(self.source)
         files["templates/cursor/unknown.json"] = distribution.token.encode()
         with self.assertRaises(ValueError):
             distribution.render(self.root, files, "0.3.0")
 
-    def test_reimport_removes_only_previous_managed_files(self):
-        distribution.importSource(self.root, self.archive)
-        distribution.importSource(self.root, self.archive)
+    def test_migrates_legacy_provenance_and_rejects_digest_drift(self):
+        distribution.importSource(self.root, self.source)
+        path = self.root / distribution.sourceDir / "provenance.json"
+        record = json.loads(path.read_bytes())
+        expected = record.pop("sourceTreeSha256")
+        record["sourceZipSha256"] = "a" * 64
+        path.write_bytes(distribution.encodeJson(record))
+        distribution.importSource(self.root, self.source)
         self.assertEqual(distribution.validateDistribution(self.root), [])
+        record = json.loads(path.read_bytes())
+        self.assertEqual(record["sourceTreeSha256"], expected)
+        self.assertNotIn("sourceZipSha256", record)
+        record["sourceTreeSha256"] = "0" * 64
+        path.write_bytes(distribution.encodeJson(record))
+        self.assertTrue(distribution.validateDistribution(self.root))
 
 
 if __name__ == "__main__":

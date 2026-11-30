@@ -1,6 +1,6 @@
 # AVA CR 报表助手分发
 
-本仓负责客户端分发；crtools 主仓维护服务、Skill 与各宿主配置模板。只从可信主仓交接包导入，不手工修改 `sources/ava-cr-reports/`、`plugins/ava-cr-reports/` 和对应 `clients/` 下的受管产物。
+本仓负责客户端分发。crtools 主仓维护服务、Skill 与各宿主配置模板，并调用本仓脚本从本地交接目录同步受管产物。
 
 ## 选择宿主入口
 
@@ -29,10 +29,10 @@ Claude Code、Cursor 与 CodeBuddy 的 Git 根发现入口分别为根 `.claude-
 在本仓根运行：
 
 ```powershell
-python scripts/cr_distribution.py <可信主仓导出的ava-cr-marketplace-source.zip> --sha256 <可信渠道提供的SHA256>
+python scripts/cr_distribution.py <crtools生成的本地来源目录>
 ```
 
-导入器先完整核验 ZIP，拒绝路径穿越、Windows 特殊路径、大小写重复、链接、超限内容及清单差异。核验后保存原始来源文件，生成宿主产物，并在 `sources/ava-cr-reports/provenance.json` 记录 ZIP 摘要、来源清单和受管输出摘要。SHA-256 用于检测内容变化，不代替来源身份认证；预期 ZIP 摘要应从可信交接渠道核对。
+来源目录包含根 `source-manifest.json`、`skills/` 和 `templates/`。同步脚本先核验清单和全部文件，再写入来源记录与宿主产物。`provenance.json` 的 `sourceTreeSha256` 取逐文件清单中 `path`、`size` 和 `sha256` 三字段，按路径排序，以 UTF-8 紧凑 JSON 序列化（对象键排序），再计算 SHA-256。CI 独立复算该摘要。首次从旧格式迁移时，脚本先按原 `managedFiles` 检查已登记文件，再写入新记录。
 
 重新导入前会检查受管文件是否被人工改动，不覆盖未登记文件。来源减少文件时，仅清理由前次导入登记的旧文件；不清理用户目录。受管来源、生成目录和根宿主索引使用 Git `-text` 保留上游原始字节，避免 Windows 与 Linux checkout 改变摘要。导入失败需检查原因，不能跳过摘要校验或手改 provenance。
 
@@ -52,7 +52,7 @@ python scripts/package_release.py --output dist/release
 
 输出目录必须不存在或为空，避免旧包混入新 Release。产物包括三个主插件 ZIP、四个独立客户端 ZIP、独立 `ava-cr-reports-skill-<版本>.zip`、来源 provenance JSON 与 `SHA256SUMS`。ZIP 保留隐藏清单，固定顺序和时间戳；Shell 脚本保留可执行权限。独立 Skill ZIP 根包含 `ava-cr-reports/`，适合只导入技能的宿主，其服务连接需独立配置。
 
-Release 工作流只在已授权推送版本标签时运行，先校验和测试，再上传这些附件；修改工作流或本地打包不会自动发布。本轮保留 `0.3.0`，新增内容留在 `[Unreleased]`，不要把现有远程 `v0.3.0` 当成已包含 CR 助手。
+AVA CR 报表助手首次纳入市场的版本为 `0.4.0`。Release 工作流在版本标签推送时校验、测试、打包并上传附件。本地包可用于发布前验收。
 
 ## 验证的边界
 

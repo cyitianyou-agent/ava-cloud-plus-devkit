@@ -12,7 +12,7 @@
 
 Cloud+ 内部保留横向规范，因为建模、前后端、数据库属于同一对象的开发链路。三个插件无强制依赖；同时使用时通过产物与验证证据交接。AVA CR 助手操作远程平台并交付 RPT/PDF；Crystal → Jasper 插件做 JRXML 迁移，两者用途不同。
 
-AVA CR 主索引只提供已注册应用的工作区版本。独立 Codex、Claude Code、WorkBuddy、Cursor 分发位于 `clients/`，使用远程 HTTPS OAuth；同一宿主选择一种入口，避免重复注册同一服务。详细路径、安装条件和来源同步见 [AVA CR 分发说明](docs/AVA_CR_DISTRIBUTION.md)。
+AVA CR 报表助手从 `0.4.0` 加入。主索引提供使用已注册应用的工作区版本。独立 Codex、Claude Code、WorkBuddy、Cursor 分发位于 `clients/`，使用远程 HTTPS OAuth。同一宿主选择一种入口，避免重复注册同一服务。详细路径、安装条件和来源同步见 [AVA CR 分发说明](docs/AVA_CR_DISTRIBUTION.md)。
 
 ## Cloud+ 的三个入口
 

@@ -1,6 +1,6 @@
 {
   "name": "crystal-reports-to-jasper",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Convert Crystal Reports RPT/RptToXml metadata into portable JasperReports Library 7.x JRXML with SQL, parameter and layout semantics preserved.",
   "author": {
     "name": "cyitianyou-agent",
