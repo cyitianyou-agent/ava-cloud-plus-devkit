@@ -65,9 +65,9 @@ class PluginLayoutTests(unittest.TestCase):
         self.assertEqual({path.name: path.read_bytes() for path in first.iterdir()},
                          {path.name: path.read_bytes() for path in second.iterdir()})
         with zipfile.ZipFile(first / "ava-cr-reports-0.2.0.zip") as archive:
-            self.assertIn(".app.json", archive.namelist())
+            self.assertIn(".mcp.json", archive.namelist())
             self.assertIn(".codex-plugin/plugin.json", archive.namelist())
-            self.assertNotIn(".mcp.json", archive.namelist())
+            self.assertNotIn(".app.json", archive.namelist())
         with zipfile.ZipFile(first / "ava-cr-reports-codex-standalone-0.2.0.zip") as archive:
             self.assertIn(".agents/plugins/marketplace.json", archive.namelist())
             self.assertIn("plugins/ava-cr-reports/mcp.json", archive.namelist())

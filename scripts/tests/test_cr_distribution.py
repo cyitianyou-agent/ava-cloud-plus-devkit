@@ -21,8 +21,8 @@ class DistributionTests(unittest.TestCase):
         distribution.importSource(self.root, self.source)
         self.assertEqual(distribution.validateDistribution(self.root), [])
         workspace = self.root / "plugins/ava-cr-reports"
-        self.assertTrue((workspace / ".app.json").exists())
-        self.assertFalse((workspace / ".mcp.json").exists())
+        self.assertFalse((workspace / ".app.json").exists())
+        self.assertTrue((workspace / ".mcp.json").exists())
         (workspace / "skills/ava-cr-reports/SKILL.md").write_text("manual edit", encoding="utf-8")
         self.assertTrue(distribution.validateDistribution(self.root))
         with self.assertRaises(ValueError):
@@ -76,20 +76,43 @@ class DistributionTests(unittest.TestCase):
         path.write_bytes(distribution.encodeJson(record))
         self.assertTrue(distribution.validateDistribution(self.root))
 
-    def test_workspace_sync_removes_obsolete_root_mcp(self):
+    def test_workspace_sync_removes_obsolete_app_binding(self):
         distribution.importSource(self.root, self.source)
         recordPath = self.root / distribution.sourceDir / "provenance.json"
         record = json.loads(recordPath.read_bytes())
-        # 模拟之前根市场直连版的受管文件。
-        for name in ("plugins/ava-cr-reports/mcp.json", "plugins/ava-cr-reports/plugin.json"):
+        # 模拟旧应用引用版受管文件，覆盖生成目录与来源目录的清理。
+        oldPaths = ("plugins/ava-cr-reports/.app.json",
+                    "sources/ava-cr-reports/templates/openai-workspace/.app.json")
+        for name in oldPaths:
             (self.root / name).write_bytes(b"{}")
             record["managedFiles"][name] = distribution.digest(b"{}")
         recordPath.write_bytes(distribution.encodeJson(record))
         distribution.importSource(self.root, self.source)
-        self.assertFalse((self.root / "plugins/ava-cr-reports/mcp.json").exists())
-        self.assertFalse((self.root / "plugins/ava-cr-reports/plugin.json").exists())
+        self.assertTrue(all(not (self.root / name).exists() for name in oldPaths))
         self.assertTrue((self.root / "clients/codex-standalone/.agents/plugins/marketplace.json").exists())
         self.assertEqual(distribution.validateDistribution(self.root), [])
+
+    def test_workspace_rejects_app_binding_and_invalid_oauth(self):
+        _, source = distribution.readSource(self.source)
+        manifestPath = "templates/openai-workspace/.codex-plugin/plugin.json"
+        mcpPath = "templates/openai-workspace/.mcp.json"
+        for case in ("app", "http", "oauth"):
+            with self.subTest(case=case):
+                files = source.copy()
+                if case == "app":
+                    manifest = json.loads(files[manifestPath])
+                    manifest["apps"] = "./.app.json"
+                    files[manifestPath] = distribution.encodeJson(manifest)
+                else:
+                    config = json.loads(files[mcpPath])
+                    server = config["mcpServers"]["crtools"]
+                    if case == "http":
+                        server["url"] = "http://example.test/mcp"
+                    else:
+                        server["extensions"]["com.openai"]["auth"]["client"] = {"mode": "provided"}
+                    files[mcpPath] = distribution.encodeJson(config)
+                with self.assertRaises(ValueError):
+                    distribution.render(self.root, files, "0.4.1")
 
 
 if __name__ == "__main__":

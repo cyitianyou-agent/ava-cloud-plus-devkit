@@ -9,6 +9,7 @@ import json
 import re
 import stat
 from pathlib import Path, PurePosixPath
+from urllib.parse import urlsplit
 
 
 repoDir = Path(__file__).resolve().parent.parent
@@ -168,32 +169,39 @@ def render(root: Path, files: dict[str, bytes], version: str) -> dict[Path, byte
             if token.encode() in data:
                 raise ValueError(f"未受支持的版本占位符: {host}/{path}")
             output[base / safePath(path)] = data
-        if host == "openai-workspace" and ".codex-plugin/plugin.json" not in content:
-            raise ValueError("缺少工作区 Codex manifest")
+        mcpFiles = [name for name in (".mcp.json", "mcp.json") if name in content]
+        if ".app.json" in content or len(mcpFiles) != 1:
+            raise ValueError(f"宿主必须提供一份远程 MCP 配置且不绑定应用 ID: {host}")
         if host == "openai-workspace":
-            workspace = json.loads(content[".codex-plugin/plugin.json"])
-            if workspace.get("apps") != "./.app.json" or ".app.json" not in content or any(path in content for path in (".mcp.json", "mcp.json")) or "mcpServers" in workspace:
-                raise ValueError("工作区模板必须使用已注册 app，不允许重复远程 MCP")
-            app = json.loads(content[".app.json"]).get("apps", {}).get("crtools", {})
-            if not re.fullmatch(r"asdk_app_[a-zA-Z0-9]+", app.get("id", "")):
-                raise ValueError("工作区必须绑定已核对的真实应用 ID")
-        else:
-            mcpFiles = [name for name in (".mcp.json", "mcp.json") if name in content]
-            if ".app.json" in content or len(mcpFiles) != 1:
-                raise ValueError(f"独立宿主必须仅提供远程 MCP: {host}")
-            config = json.loads(content[mcpFiles[0]])
-            servers = config.get("mcpServers")
-            if not isinstance(servers, dict) or not servers:
-                raise ValueError(f"MCP 配置无服务器: {host}")
-            for server in servers.values():
-                if not isinstance(server, dict) or not isinstance(server.get("url"), str) or not server["url"].startswith("https://"):
-                    raise ValueError(f"仅允许远程 HTTPS MCP: {host}")
-                if any(key in server for key in ("command", "args", "env", "headers")):
-                    raise ValueError(f"不分发本地进程或静态凭据: {host}")
-                if host == "codex-standalone":
-                    auth = server.get("extensions", {}).get("com.openai", {}).get("auth", {})
-                    if mcpFiles != ["mcp.json"] or server.get("type") != "streamable-http" or auth.get("type") != "oauth":
-                        raise ValueError("独立 Codex 必须通过 mcp.json 使用 Streamable HTTP 与 OAuth")
+            workspace = json.loads(content.get(".codex-plugin/plugin.json", b"{}"))
+            if not isinstance(workspace, dict) or workspace.get("mcpServers") != "./.mcp.json" or "apps" in workspace or mcpFiles != [".mcp.json"]:
+                raise ValueError("工作区清单必须通过 mcpServers 引用 ./.mcp.json")
+
+        config = json.loads(content[mcpFiles[0]])
+        servers = config.get("mcpServers") if isinstance(config, dict) else None
+        if not isinstance(servers, dict) or not servers:
+            raise ValueError(f"MCP 配置无服务器: {host}")
+        if host == "openai-workspace" and set(servers) != {"crtools"}:
+            raise ValueError("工作区模板必须只声明 crtools MCP")
+        for server in servers.values():
+            url = server.get("url") if isinstance(server, dict) else None
+            endpoint = urlsplit(url) if isinstance(url, str) else None
+            if endpoint is None or endpoint.scheme != "https" or not endpoint.hostname or endpoint.username is not None or endpoint.password is not None:
+                raise ValueError(f"仅允许不含凭据的远程 HTTPS MCP: {host}")
+            if any(key in server for key in ("command", "args", "env", "headers")):
+                raise ValueError(f"不分发本地进程或静态凭据: {host}")
+            if host in ("openai-workspace", "codex-standalone"):
+                extensions = server.get("extensions")
+                openai = extensions.get("com.openai") if isinstance(extensions, dict) else None
+                auth = openai.get("auth") if isinstance(openai, dict) else None
+                if server.get("type") != "streamable-http" or not isinstance(auth, dict) or auth.get("type") != "oauth":
+                    raise ValueError(f"宿主必须使用 Streamable HTTP 与 OAuth: {host}")
+                if host == "codex-standalone" and mcpFiles != ["mcp.json"]:
+                    raise ValueError("独立 Codex 必须使用 mcp.json")
+                if host == "openai-workspace":
+                    scopes = auth.get("baseScopes")
+                    if auth.get("client") != {"mode": "dcr"} or not isinstance(scopes, list) or not all(scope in scopes for scope in ("reports", "offline_access", "openid")):
+                        raise ValueError("工作区 crtools 必须使用 OAuth 动态注册及所需 scopes")
         if host != "openai-workspace":
             # 每个客户端使用自己的市场根，主工作区索引永远不暴露 standalone。
             market = {"name": f"ava-cr-{host}", "plugins": [{"name": "ava-cr-reports", "source": "./plugins/ava-cr-reports"}]}

@@ -1,13 +1,13 @@
 # AVA CR 报表助手分发
 
-本仓负责私有工作区及客户端分发。根市场的 AVA CR 入口供有权限的工作区成员使用既有应用。crtools 主仓维护服务、Skill 与各宿主模板，并调用本仓脚本从本地目录同步受管产物。
+本仓负责私有工作区及客户端分发。crtools 主仓维护服务、Skill 与各宿主模板，并调用本仓脚本从本地目录同步受管产物。
 
 ## 选择宿主入口
 
 | 宿主 | 本仓入口 | 连接方式与边界 |
 | --- | --- | --- |
-| ChatGPT / OpenAI 工作区 | 根市场第三项 `ava-cr-reports` | `.app.json` 引用已有已注册应用；不附带直连 MCP，不重新注册同名应用 |
-| 仅导入 AVA CR 的工作区 | `marketplaces/ava-cr-workspace` | 只登记 AVA CR，引用同一个工作区插件目录和应用 |
+| ChatGPT / OpenAI 工作区 | 根市场第三项 `ava-cr-reports` | 清单通过 `mcpServers` 引用 `./.mcp.json`，声明远程 HTTPS 与 OAuth DCR |
+| 仅导入 AVA CR 的工作区 | `marketplaces/ava-cr-workspace` | 只登记 AVA CR，引用同一个工作区插件目录 |
 | 独立 Codex | `clients/codex-standalone/` 的独立 `.agents/plugins/marketplace.json` | Agent Plugins 1.0 清单与 HTTPS MCP，OAuth DCR；市场名 `ava-cr-codex-standalone` |
 | Claude Code | `clients/claude-code/.claude-plugin/marketplace.json` | 原生插件与 HTTP MCP；由客户端进行 OAuth 登录 |
 | WorkBuddy / CodeBuddy | `clients/workbuddy/.codebuddy-plugin/marketplace.json` | CodeBuddy 原生市场目录与远程 MCP 配置；WorkBuddy UI 接受格式仍待实机验证 |
@@ -15,7 +15,7 @@
 
 这里的目录是分发端产物，不等于已完成各客户端在线安装验收。WorkBuddy/Cursor 团队市场的可见性、审批与账户权限由实际宿主决定；不宣称把 Git URL 填入任意客户端就能安装。私有仓用户必须先有仓库读取权限，或由管理员获取 Release 附件并通过获准的团队分发渠道导入，不能在 URL 中嵌入访问令牌。
 
-工作区管理员注册并启用 AVA CR 应用一次，已完成注册的工作区沿用既有应用。每位成员分别完成 OAuth 登录，按自身项目权限使用应用。独立 Skill ZIP 只提供技能，服务连接由宿主配置。
+工作区包使用 `.mcp.json` 提供连接配置。管理员在实际导入后，应检查同步报告、工具发现和成员 OAuth。GitHub 导入的 MCP 插件可能被标为仅桌面端，网页端是否识别连接并可用须实测。独立 Skill ZIP 只提供技能，服务连接由宿主配置。见 [OpenAI 导入说明](https://learn.chatgpt.com/docs/enterprise/plugin-management#desktop-only-plugins)。
 
 只需要 AVA CR 时，从工作区管理后台选择「从 GitHub 导入插件市场」。来源填写 `https://github.com/cyitianyou-agent/ava-cloud-plus-devkit`，路径填写 `marketplaces/ava-cr-workspace`，分支填写 `main`。子市场通过 `git-subdir` 跟随 `main` 上现有的工作区插件，授权导入的 GitHub 账户需要仓库读取权限。工作区之前导入的插件仍由管理员在工作区设置中管理可用范围。见 [OpenAI 导入说明](https://learn.chatgpt.com/docs/enterprise/plugin-management#configure-a-marketplace-sync)。
 
@@ -59,4 +59,4 @@ AVA CR 报表助手首次纳入市场的版本为 `0.4.0`。Release 工作流在
 
 ## 验证的边界
 
-静态校验确认来源、版本、模板、应用引用和直连配置一致；它不能证明 OAuth 登录、真实 RPT 编辑、数据库查询或每个客户端的安装成功。主仓随 Skill 分发的验收说明与 `skill-version.json` 保留其原有范围，客户端验收应逐项记录真实结果，不以 ZIP 构建成功代替在线验证。
+静态校验覆盖来源、版本、模板及远程连接配置。工作区网页识别、OAuth 登录、真实 RPT 编辑与各宿主安装都需在对应环境验证。主仓随 Skill 分发的验收说明与 `skill-version.json` 记录已有验证范围。

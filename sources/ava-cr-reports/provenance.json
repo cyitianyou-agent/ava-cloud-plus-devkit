@@ -1,9 +1,9 @@
 {
-  "sourceTreeSha256": "bb18831e237575d6493de899c51e3b5dc523608b8323ff8703c202d3e932930a",
+  "sourceTreeSha256": "2bcd0350f56eb371c6a07149ac35b6fa50f850af16603037bcafdafb0c55ee83",
   "source": {
     "formatVersion": 1,
     "name": "ava-cr-reports",
-    "sourceCommit": "ed2b92f37ae6900de17777f2dee3cfd464d4fe56",
+    "sourceCommit": "b57fbde364563073abf6cffadb77838a569d6b8a",
     "platformVersion": "26.1124.10365",
     "skillVersion": "1.0.6",
     "catalogRevision": "b453d1d0ef002ccfe0bbd429a0e16a930b4f88fa07530addc91f5d39624c9a89",
@@ -305,14 +305,14 @@
         "sha256": "af6fbb27358e2dcd05dbb10271095ead6a46694515dc0c6a77e2b92a58fefe19"
       },
       {
-        "path": "templates/openai-workspace/.app.json",
-        "size": 123,
-        "sha256": "ad4f10888bb35c1ff7354b447022593f6b36f4e4769cb295397e4675aebe8ebe"
+        "path": "templates/openai-workspace/.codex-plugin/plugin.json",
+        "size": 889,
+        "sha256": "f287f1563348af7de5e944a1325b9c906aed5cdad3d48183a7dbc549646d8419"
       },
       {
-        "path": "templates/openai-workspace/.codex-plugin/plugin.json",
-        "size": 883,
-        "sha256": "f9e4284a418ff2833554bb8fb3d797e12372a48821cd272534f646fb03187190"
+        "path": "templates/openai-workspace/.mcp.json",
+        "size": 524,
+        "sha256": "c080d0702a4de743587aef86dbe071c7eede923aafdef2c931f2b3fe3e92df87"
       },
       {
         "path": "templates/workbuddy/.workbuddy-plugin/plugin.json",
@@ -554,8 +554,8 @@
     "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/skill-version.json": "bdb261f88a860eba76dff05647098dc2f0091cf77f0c7edd57151531929c7139",
     "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/SKILL.md": "1f66364efc9c6d69a6bec4359410ec23ef9ee178e79e060e7532c4e5f257c89f",
     "clients/workbuddy/plugins/ava-cr-reports/skills/ava-cr-reports/validation-report.md": "4519893d292e5aa65966357bfd0103040a4c5223af2b19a778775d541f2b2bea",
-    "plugins/ava-cr-reports/.app.json": "ad4f10888bb35c1ff7354b447022593f6b36f4e4769cb295397e4675aebe8ebe",
-    "plugins/ava-cr-reports/.codex-plugin/plugin.json": "05a72b903b256f0ea775327d542c13210b5388196e90547148d72a8dc9cfb525",
+    "plugins/ava-cr-reports/.codex-plugin/plugin.json": "05d1cdc5f5ed90ad78c06eaaad29080b44903be082e4b754841e74171b572696",
+    "plugins/ava-cr-reports/.mcp.json": "c080d0702a4de743587aef86dbe071c7eede923aafdef2c931f2b3fe3e92df87",
     "plugins/ava-cr-reports/skills/ava-cr-reports/examples/business-cases.md": "b2c0df6e602c868db73da85f287c4415261382332d3e9409d7f692d5c91a84a8",
     "plugins/ava-cr-reports/skills/ava-cr-reports/examples/command-edit.json": "524c7a544e39366a481957cc75502072719ca1168d3a1e0df13ce5062679162b",
     "plugins/ava-cr-reports/skills/ava-cr-reports/examples/grouped.json": "c0c142f273a9104d54a74b8df083250f13dd0f7f778db218c33d184df4fd74a2",
@@ -662,15 +662,15 @@
     "sources/ava-cr-reports/skills/ava-cr-reports/skill-version.json": "bdb261f88a860eba76dff05647098dc2f0091cf77f0c7edd57151531929c7139",
     "sources/ava-cr-reports/skills/ava-cr-reports/SKILL.md": "1f66364efc9c6d69a6bec4359410ec23ef9ee178e79e060e7532c4e5f257c89f",
     "sources/ava-cr-reports/skills/ava-cr-reports/validation-report.md": "4519893d292e5aa65966357bfd0103040a4c5223af2b19a778775d541f2b2bea",
-    "sources/ava-cr-reports/source-manifest.json": "eb23d5b70a68f85a76d9d4057239fe1d9a4bf4e1d587dc4ecde0e1c2a8f751a7",
+    "sources/ava-cr-reports/source-manifest.json": "45fc8b91047e8e4288a6e351025841e3311089104506b868febed9f7d71f4a6c",
     "sources/ava-cr-reports/templates/claude-code/.claude-plugin/plugin.json": "b46dcfd2ac9a21e1aed8d7afcaccf494a5e948c0c178874df61ce2e6fc9ab8ab",
     "sources/ava-cr-reports/templates/claude-code/.mcp.json": "353f02846a0bdd99fb4bfb892787ac9b78c48b3b55310c8116c619a0bd59d488",
     "sources/ava-cr-reports/templates/codex-standalone/mcp.json": "c080d0702a4de743587aef86dbe071c7eede923aafdef2c931f2b3fe3e92df87",
     "sources/ava-cr-reports/templates/codex-standalone/plugin.json": "4ab420ae4c938bff8ccb080f00311a9672e72fe440ba9d918e7d1379fd8bae36",
     "sources/ava-cr-reports/templates/cursor/mcp.json": "a32adeff3d58697fdc7b88f187aa96201f7d9943c55d505d1580d6221eb409cc",
     "sources/ava-cr-reports/templates/cursor/plugin.json": "af6fbb27358e2dcd05dbb10271095ead6a46694515dc0c6a77e2b92a58fefe19",
-    "sources/ava-cr-reports/templates/openai-workspace/.app.json": "ad4f10888bb35c1ff7354b447022593f6b36f4e4769cb295397e4675aebe8ebe",
-    "sources/ava-cr-reports/templates/openai-workspace/.codex-plugin/plugin.json": "f9e4284a418ff2833554bb8fb3d797e12372a48821cd272534f646fb03187190",
+    "sources/ava-cr-reports/templates/openai-workspace/.codex-plugin/plugin.json": "f287f1563348af7de5e944a1325b9c906aed5cdad3d48183a7dbc549646d8419",
+    "sources/ava-cr-reports/templates/openai-workspace/.mcp.json": "c080d0702a4de743587aef86dbe071c7eede923aafdef2c931f2b3fe3e92df87",
     "sources/ava-cr-reports/templates/workbuddy/.workbuddy-plugin/plugin.json": "b46dcfd2ac9a21e1aed8d7afcaccf494a5e948c0c178874df61ce2e6fc9ab8ab",
     "sources/ava-cr-reports/templates/workbuddy/mcp.json": "a32adeff3d58697fdc7b88f187aa96201f7d9943c55d505d1580d6221eb409cc"
   }

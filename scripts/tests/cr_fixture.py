@@ -1,4 +1,4 @@
-"""测试专用的虚构来源；只写测试临时目录，不代表实际已注册应用。"""
+"""测试专用的虚构来源，只写测试临时目录。"""
 
 from pathlib import Path
 
@@ -18,17 +18,16 @@ def createSource(root: Path) -> Path:
         manifest = {"name": "ava-cr-reports", "version": distribution.token,
                     "description": "Test only", "author": {"name": "test"},
                     "skills": "./skills/", "interface": {"defaultPrompt": ["Test"]}}
+        server = {"type": "http", "url": "https://example.test/mcp"}
+        if host in ("openai-workspace", "codex-standalone"):
+            server["type"] = "streamable-http"
+            auth = {"type": "oauth", "client": {"mode": "dcr"},
+                    "baseScopes": ["reports", "offline_access", "openid"]}
+            server["extensions"] = {"com.openai": {"auth": auth}}
+        config = {"mcpServers": {"crtools": server}}
+        configPath = ".mcp.json" if host in ("openai-workspace", "claude-code") else "mcp.json"
         if host == "openai-workspace":
-            manifest["apps"] = "./.app.json"
-            config = {"apps": {"crtools": {"id": "asdk_app_TestOnly"}}}
-            configPath = ".app.json"
-        else:
-            server = {"type": "http", "url": "https://example.test/mcp"}
-            if host == "codex-standalone":
-                server["type"] = "streamable-http"
-                server["extensions"] = {"com.openai": {"auth": {"type": "oauth", "client": {"mode": "dcr"}}}}
-            config = {"mcpServers": {"crtools": server}}
-            configPath = ".mcp.json" if host == "claude-code" else "mcp.json"
+            manifest["mcpServers"] = "./.mcp.json"
         files[f"templates/{host}/{manifestPath}"] = distribution.encodeJson(manifest)
         files[f"templates/{host}/{configPath}"] = distribution.encodeJson(config)
     manifest = {"formatVersion": 1, "name": "ava-cr-reports", "sourceCommit": "a" * 40,

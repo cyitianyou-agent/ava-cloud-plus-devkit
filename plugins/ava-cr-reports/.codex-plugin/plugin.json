@@ -6,7 +6,7 @@
     "name": "AVA"
   },
   "skills": "./skills/",
-  "apps": "./.app.json",
+  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "AVA CR 报表助手",
     "shortDescription": "用 AVA CR 分析、生成和修改水晶报表。",
