@@ -8,6 +8,10 @@
 
 - AVA CR 工作区包改为通过 `.mcp.json` 声明远程 OAuth MCP，移除旧应用 ID 绑定。网页端识别及使用待实测。
 
+### Fixed
+
+- 移除 AVA CR 工作区 `.mcp.json` 中被 GitHub 市场导入器拒绝的顶层 `$schema` 字段。
+
 ## [0.4.1] - 2026-11-30
 
 ### Added
