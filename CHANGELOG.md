@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-11-30
+
 ### Added
 
 - 新增 `marketplaces/ava-cr-workspace` 子市场，仅导入沿用既有应用引用的 AVA CR 工作区插件。
@@ -71,7 +73,8 @@
 - 安装、更新、贡献、安全与发布文档。
 - 本地校验、语义化版本更新和 GitHub Actions 工作流。
 
-[Unreleased]: https://github.com/cyitianyou-agent/ava-cloud-plus-devkit/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/cyitianyou-agent/ava-cloud-plus-devkit/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/cyitianyou-agent/ava-cloud-plus-devkit/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/cyitianyou-agent/ava-cloud-plus-devkit/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/cyitianyou-agent/ava-cloud-plus-devkit/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/cyitianyou-agent/ava-cloud-plus-devkit/compare/v0.1.0...v0.2.0

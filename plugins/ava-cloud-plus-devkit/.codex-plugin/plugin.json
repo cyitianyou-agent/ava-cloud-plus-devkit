@@ -1,6 +1,6 @@
 {
   "name": "ava-cloud-plus-devkit",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "AVA Cloud+ object-centered delivery with XML modeling, Java and TypeScript PC development, code generation, database evolution and verification.",
   "author": {
     "name": "cyitianyou-agent",
