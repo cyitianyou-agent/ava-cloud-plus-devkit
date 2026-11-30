@@ -39,9 +39,6 @@ def collectFiles(root: Path) -> tuple[Path, list[Path]]:
         sourcePath = entry["source"].get("path")
         if not isinstance(sourcePath, str) or not sourcePath.startswith("./plugins/"):
             raise ValueError(f"插件 source.path 无效: {sourcePath}")
-        if sourcePath == "./plugins/ava-cr-reports":
-            # 标准根清单由 versionOutputs 从来源模板统一渲染。
-            continue
         manifestPath = (root / sourcePath / ".codex-plugin" / "plugin.json").resolve()
         try:
             manifestPath.relative_to(root.resolve())

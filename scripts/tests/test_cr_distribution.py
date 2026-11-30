@@ -20,10 +20,10 @@ class DistributionTests(unittest.TestCase):
     def test_import_and_drift(self):
         distribution.importSource(self.root, self.source)
         self.assertEqual(distribution.validateDistribution(self.root), [])
-        plugin = self.root / "plugins/ava-cr-reports"
-        self.assertTrue((plugin / "mcp.json").exists())
-        self.assertFalse((plugin / ".app.json").exists())
-        (plugin / "skills/ava-cr-reports/SKILL.md").write_text("manual edit", encoding="utf-8")
+        workspace = self.root / "plugins/ava-cr-reports"
+        self.assertTrue((workspace / ".app.json").exists())
+        self.assertFalse((workspace / ".mcp.json").exists())
+        (workspace / "skills/ava-cr-reports/SKILL.md").write_text("manual edit", encoding="utf-8")
         self.assertTrue(distribution.validateDistribution(self.root))
         with self.assertRaises(ValueError):
             distribution.importSource(self.root, self.source)
@@ -76,22 +76,19 @@ class DistributionTests(unittest.TestCase):
         path.write_bytes(distribution.encodeJson(record))
         self.assertTrue(distribution.validateDistribution(self.root))
 
-    def test_removes_previously_managed_app_and_duplicate_market(self):
+    def test_workspace_sync_removes_obsolete_root_mcp(self):
         distribution.importSource(self.root, self.source)
         recordPath = self.root / distribution.sourceDir / "provenance.json"
         record = json.loads(recordPath.read_bytes())
-        oldPaths = ("plugins/ava-cr-reports/.app.json",
-                    "plugins/ava-cr-reports/.codex-plugin/plugin.json",
-                    "sources/ava-cr-reports/templates/openai-workspace/.app.json",
-                    "clients/codex-standalone/.agents/plugins/marketplace.json")
-        for name in oldPaths:
-            target = self.root / name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(b"{}")
+        # 模拟之前根市场直连版的受管文件。
+        for name in ("plugins/ava-cr-reports/mcp.json", "plugins/ava-cr-reports/plugin.json"):
+            (self.root / name).write_bytes(b"{}")
             record["managedFiles"][name] = distribution.digest(b"{}")
         recordPath.write_bytes(distribution.encodeJson(record))
         distribution.importSource(self.root, self.source)
-        self.assertTrue(all(not (self.root / name).exists() for name in oldPaths))
+        self.assertFalse((self.root / "plugins/ava-cr-reports/mcp.json").exists())
+        self.assertFalse((self.root / "plugins/ava-cr-reports/plugin.json").exists())
+        self.assertTrue((self.root / "clients/codex-standalone/.agents/plugins/marketplace.json").exists())
         self.assertEqual(distribution.validateDistribution(self.root), [])
 
 

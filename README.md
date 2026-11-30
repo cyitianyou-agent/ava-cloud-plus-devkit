@@ -8,11 +8,11 @@
 | --- | --- | --- |
 | [ava-cloud-plus-devkit](plugins/ava-cloud-plus-devkit/.codex-plugin/plugin.json) | 8 个 Skill：单对象贯通、建模、生成、Java、TypeScript PC、数据库、完整交付与验收 | AVA Cloud+ 业务模块开发 |
 | [crystal-reports-to-jasper](plugins/crystal-reports-to-jasper/.codex-plugin/plugin.json) | 1 个 Skill：Crystal/RptToXml → JasperReports 7.x JRXML | 独立报表迁移，不要求 Cloud+ 工程 |
-| [ava-cr-reports](plugins/ava-cr-reports/plugin.json) | AVA CR 报表助手，包含远程 OAuth MCP 与 ava-cr-reports Skill | 分析、创建、修改和预览 Crystal RPT，交付 RPT/PDF |
+| [ava-cr-reports](plugins/ava-cr-reports/.codex-plugin/plugin.json) | AVA CR 报表助手：已注册工作区应用 + ava-cr-reports Skill | 分析、创建、修改和预览 Crystal RPT，交付 RPT/PDF |
 
 Cloud+ 内部保留横向规范，因为建模、前后端、数据库属于同一对象的开发链路。三个插件无强制依赖；同时使用时通过产物与验证证据交接。AVA CR 助手操作远程平台并交付 RPT/PDF；Crystal → Jasper 插件做 JRXML 迁移，两者用途不同。
 
-AVA CR 报表助手从 `0.4.0` 加入。根市场第三项使用 Agent Plugins 1.0 与远程 HTTPS OAuth。Claude Code、WorkBuddy、Cursor 的分发位于 `clients/`。ChatGPT 网页渠道由 crtools 通过 OpenAI 插件目录提供，详见 [AVA CR 分发说明](docs/AVA_CR_DISTRIBUTION.md)。
+AVA CR 报表助手从 `0.4.0` 加入。主索引提供使用已注册应用的工作区版本。独立 Codex、Claude Code、WorkBuddy、Cursor 分发位于 `clients/`，使用远程 HTTPS OAuth。同一宿主选择一种入口，避免重复注册同一服务。详细路径、安装条件和来源同步见 [AVA CR 分发说明](docs/AVA_CR_DISTRIBUTION.md)。
 
 ## Cloud+ 的三个入口
 
@@ -80,7 +80,7 @@ plugins/
     .codex-plugin/plugin.json
     skills/                         # 1 个独立报表 Skill
     LICENSE
-  ava-cr-reports/                    # 标准插件清单、远程 OAuth MCP 与 Skill
+  ava-cr-reports/                    # 工作区应用引用 + AVA CR Skill
 clients/                            # 各独立宿主插件与专属索引
 sources/ava-cr-reports/              # 可信主仓交接内容与 provenance
 scripts/                            # 市场/插件校验、版本维护与回归测试

@@ -1,4 +1,4 @@
-"""用于本地分发测试的虚构来源。"""
+"""测试专用的虚构来源；只写测试临时目录，不代表实际已注册应用。"""
 
 from pathlib import Path
 
@@ -9,21 +9,26 @@ def createSource(root: Path) -> Path:
     files = {"skills/ava-cr-reports/SKILL.md": b"---\nname: ava-cr-reports\ndescription: Test only\n---\n"}
     for host in distribution.hosts:
         manifestPath = {
+            "openai-workspace": ".codex-plugin/plugin.json",
             "codex-standalone": "plugin.json",
             "claude-code": ".claude-plugin/plugin.json",
             "workbuddy": ".workbuddy-plugin/plugin.json",
             "cursor": "plugin.json",
         }[host]
         manifest = {"name": "ava-cr-reports", "version": distribution.token,
-                    "description": "Test only", "author": {"name": "test"}}
-        server = {"type": "http", "url": "https://example.test/mcp"}
-        config = {"mcpServers": {"crtools": server}}
-        configPath = ".mcp.json" if host == "claude-code" else "mcp.json"
-        if host == "codex-standalone":
-            manifest["$schema"] = distribution.pluginSchema
-            config["$schema"] = distribution.mcpSchema
-            server["type"] = "streamable-http"
-            server["extensions"] = {"com.openai": {"auth": {"type": "oauth", "client": {"mode": "dcr"}}}}
+                    "description": "Test only", "author": {"name": "test"},
+                    "skills": "./skills/", "interface": {"defaultPrompt": ["Test"]}}
+        if host == "openai-workspace":
+            manifest["apps"] = "./.app.json"
+            config = {"apps": {"crtools": {"id": "asdk_app_TestOnly"}}}
+            configPath = ".app.json"
+        else:
+            server = {"type": "http", "url": "https://example.test/mcp"}
+            if host == "codex-standalone":
+                server["type"] = "streamable-http"
+                server["extensions"] = {"com.openai": {"auth": {"type": "oauth", "client": {"mode": "dcr"}}}}
+            config = {"mcpServers": {"crtools": server}}
+            configPath = ".mcp.json" if host == "claude-code" else "mcp.json"
         files[f"templates/{host}/{manifestPath}"] = distribution.encodeJson(manifest)
         files[f"templates/{host}/{configPath}"] = distribution.encodeJson(config)
     manifest = {"formatVersion": 1, "name": "ava-cr-reports", "sourceCommit": "a" * 40,

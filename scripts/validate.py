@@ -198,9 +198,7 @@ def validate(root: Path = repoDir) -> list[str]:
         if not isInside(pluginRoot, root.resolve()):
             errors.append(f"插件路径逃出仓库边界: {sourcePath}")
             continue
-        # CR 的标准根清单及远程入口由来源渲染校验统一验证。
-        if name != "ava-cr-reports":
-            validateManifest(pluginRoot, name, root, savedVersion, errors)
+        validateManifest(pluginRoot, name, root, savedVersion, errors)
         validateSkills(pluginRoot, name, root, errors)
         policy = policyValue
         if not isinstance(policy, dict):

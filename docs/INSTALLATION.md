@@ -1,6 +1,6 @@
 # 安装与更新指南
 
-AVA CR 报表助手从 `0.4.0` 加入。根市场第三项使用自带 OAuth MCP 的标准插件包。ChatGPT 网页使用 OpenAI 插件目录渠道。各宿主的安装条件见 [AVA CR 分发说明](AVA_CR_DISTRIBUTION.md)。
+AVA CR 报表助手从 `0.4.0` 加入。根市场第三项使用工作区应用，独立直连版本位于各客户端的专属目录。同一宿主选择一项，详见 [AVA CR 分发说明](AVA_CR_DISTRIBUTION.md)。
 
 以下说明适用于 `0.3.0` 起的多插件 marketplace：Cloud+ 与报表分别安装。`0.2.0` 及更早标签仍是单插件布局。
 

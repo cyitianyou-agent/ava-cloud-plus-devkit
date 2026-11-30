@@ -23,7 +23,7 @@
 
 ## 发布前检查
 
-- 市场包含 Cloud+、Crystal/Jasper 迁移及 AVA CR。AVA CR 主包使用标准根清单、远程 OAuth MCP 和 Skill。
+- 市场恰有三个已登记插件；原两项身份和路径不变，新增 CR 工作区项不携带直连 MCP。
 - Cloud+ 的 8 个 Skill、Jasper 迁移和 AVA CR 各 1 个 Skill 归属正确、frontmatter 合法。
 - 插件仅引用自己分发的资源，可选跨插件协作没有磁盘路径依赖。
 - 插件内携带许可证；没有本机路径、凭据、连接串或临时产物。

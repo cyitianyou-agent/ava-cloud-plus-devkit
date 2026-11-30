@@ -12,14 +12,8 @@ from pathlib import Path, PurePosixPath
 
 
 repoDir = Path(__file__).resolve().parent.parent
-hosts = ("codex-standalone", "claude-code", "workbuddy", "cursor")
-clientIndexes = {
-    "claude-code": ".claude-plugin/marketplace.json",
-    "workbuddy": ".codebuddy-plugin/marketplace.json",
-    "cursor": ".cursor-plugin/marketplace.json",
-}
-pluginSchema = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
-mcpSchema = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
+hosts = ("openai-workspace", "codex-standalone", "claude-code", "workbuddy", "cursor")
+remoteHosts = hosts[1:]
 sourceDir = Path("sources/ava-cr-reports")
 token = "__MARKETPLACE_VERSION__"
 versionFields = {
@@ -155,7 +149,7 @@ def render(root: Path, files: dict[str, bytes], version: str) -> dict[Path, byte
     output = {}
     skillFiles = {path: data for path, data in files.items() if path.startswith("skills/")}
     for host in hosts:
-        base = Path("plugins/ava-cr-reports") if host == "codex-standalone" else Path("clients") / host / "plugins/ava-cr-reports"
+        base = Path("plugins/ava-cr-reports") if host == "openai-workspace" else Path("clients") / host / "plugins/ava-cr-reports"
         prefix = f"templates/{host}/"
         content = {path[len(prefix):]: data for path, data in files.items() if path.startswith(prefix)}
         for path, data in skillFiles.items():
@@ -163,8 +157,6 @@ def render(root: Path, files: dict[str, bytes], version: str) -> dict[Path, byte
                 raise ValueError(f"模板与公共 Skill 冲突: {host}/{path}")
             content[path] = data
         for path, data in content.items():
-            if PurePosixPath(path).name == ".app.json":
-                raise ValueError(f"宿主模板不允许注册应用绑定: {host}/{path}")
             # 只允许已知 JSON 的明确版本字段替换；文本中的标记不作全局替换。
             if path in versionFields:
                 value = json.loads(data)
@@ -176,39 +168,55 @@ def render(root: Path, files: dict[str, bytes], version: str) -> dict[Path, byte
             if token.encode() in data:
                 raise ValueError(f"未受支持的版本占位符: {host}/{path}")
             output[base / safePath(path)] = data
-        mcpFiles = [name for name in (".mcp.json", "mcp.json") if name in content]
-        if len(mcpFiles) != 1:
-            raise ValueError(f"宿主必须提供一份远程 MCP 配置: {host}")
-        config = json.loads(content[mcpFiles[0]])
-        servers = config.get("mcpServers")
-        if not isinstance(servers, dict) or not servers:
-            raise ValueError(f"MCP 配置无服务器: {host}")
-        for server in servers.values():
-            if not isinstance(server, dict) or not isinstance(server.get("url"), str) or not server["url"].startswith("https://"):
-                raise ValueError(f"仅允许远程 HTTPS MCP: {host}")
-            if any(key in server for key in ("command", "args", "env", "headers")):
-                raise ValueError(f"不分发本地进程或静态凭据: {host}")
-        if host == "codex-standalone":
-            manifest = json.loads(content.get("plugin.json", b"{}"))
-            if manifest.get("$schema") != pluginSchema or manifest.get("name") != "ava-cr-reports" or manifest.get("version") != token:
-                raise ValueError("CR 主插件必须提供标准 Agent Plugins 1.0 清单")
-            openai = manifest.get("extensions", {}).get("com.openai", {})
-            if any(key in manifest for key in ("apps", "skills", "mcpServers", "interface")) or "apps" in openai or ".codex-plugin/plugin.json" in content:
-                raise ValueError("CR 主插件只接受标准清单和远程 MCP 入口")
-            if mcpFiles != ["mcp.json"] or config.get("$schema") != mcpSchema:
-                raise ValueError("CR 主插件必须提供标准 mcp.json")
-            for server in servers.values():
-                auth = server.get("extensions", {}).get("com.openai", {}).get("auth", {})
-                if server.get("type") != "streamable-http" or auth.get("type") != "oauth":
-                    raise ValueError("CR 主插件必须使用 Streamable HTTP 与 OAuth")
+        if host == "openai-workspace" and ".codex-plugin/plugin.json" not in content:
+            raise ValueError("缺少工作区 Codex manifest")
+        if host == "openai-workspace":
+            workspace = json.loads(content[".codex-plugin/plugin.json"])
+            if workspace.get("apps") != "./.app.json" or ".app.json" not in content or any(path in content for path in (".mcp.json", "mcp.json")) or "mcpServers" in workspace:
+                raise ValueError("工作区模板必须使用已注册 app，不允许重复远程 MCP")
+            app = json.loads(content[".app.json"]).get("apps", {}).get("crtools", {})
+            if not re.fullmatch(r"asdk_app_[a-zA-Z0-9]+", app.get("id", "")):
+                raise ValueError("工作区必须绑定已核对的真实应用 ID")
         else:
-            # Git 根索引与客户端 ZIP 内索引分别使用自己的相对路径。
+            mcpFiles = [name for name in (".mcp.json", "mcp.json") if name in content]
+            if ".app.json" in content or len(mcpFiles) != 1:
+                raise ValueError(f"独立宿主必须仅提供远程 MCP: {host}")
+            config = json.loads(content[mcpFiles[0]])
+            servers = config.get("mcpServers")
+            if not isinstance(servers, dict) or not servers:
+                raise ValueError(f"MCP 配置无服务器: {host}")
+            for server in servers.values():
+                if not isinstance(server, dict) or not isinstance(server.get("url"), str) or not server["url"].startswith("https://"):
+                    raise ValueError(f"仅允许远程 HTTPS MCP: {host}")
+                if any(key in server for key in ("command", "args", "env", "headers")):
+                    raise ValueError(f"不分发本地进程或静态凭据: {host}")
+                if host == "codex-standalone":
+                    auth = server.get("extensions", {}).get("com.openai", {}).get("auth", {})
+                    if mcpFiles != ["mcp.json"] or server.get("type") != "streamable-http" or auth.get("type") != "oauth":
+                        raise ValueError("独立 Codex 必须通过 mcp.json 使用 Streamable HTTP 与 OAuth")
+        if host != "openai-workspace":
+            # 每个客户端使用自己的市场根，主工作区索引永远不暴露 standalone。
             market = {"name": f"ava-cr-{host}", "plugins": [{"name": "ava-cr-reports", "source": "./plugins/ava-cr-reports"}]}
-            market["owner"] = {"name": "AVA"}
-            index = clientIndexes[host]
+            if host == "codex-standalone":
+                market["plugins"][0]["source"] = {"source": "local", "path": "./plugins/ava-cr-reports"}
+                market["plugins"][0]["policy"] = {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}
+                market["plugins"][0]["category"] = "Developer Tools"
+                index = ".agents/plugins/marketplace.json"
+            elif host == "claude-code":
+                market["owner"] = {"name": "AVA"}
+                index = ".claude-plugin/marketplace.json"
+            elif host == "workbuddy":
+                market["owner"] = {"name": "AVA"}
+                index = ".codebuddy-plugin/marketplace.json"
+            else:
+                market["owner"] = {"name": "AVA"}
+                index = ".cursor-plugin/marketplace.json"
             output[Path("clients") / host / index] = encodeJson(market)
-            market["plugins"][0]["source"] = f"./clients/{host}/plugins/ava-cr-reports"
-            output[Path(index)] = encodeJson(market)
+            if host != "codex-standalone":
+                # Git 根发现入口指向宿主专属目录；客户端 ZIP 使用自己的相对根。
+                rootMarket = json.loads(json.dumps(market))
+                rootMarket["plugins"][0]["source"] = f"./clients/{host}/plugins/ava-cr-reports"
+                output[Path(index)] = encodeJson(rootMarket)
     return output
 
 
@@ -291,14 +299,13 @@ def validateDistribution(root: Path) -> list[str]:
             target = root / safePath(name)
             if not target.is_file() or digest(target.read_bytes()) != sha:
                 errors.append(f"CR provenance 内容漂移: {name}")
-        # 同步可能留下空目录，比较实际文件即可发现旧入口和未登记产物。
-        bases = (Path("plugins/ava-cr-reports"), Path("clients"), sourceDir)
+        # 同步可清理旧格式文件。校验同时覆盖来源目录、插件和客户端索引。
         expected.update({sourceDir / path: data for path, data in files.items()})
         expected[sourceDir / "source-manifest.json"] = encodeJson(manifest)
         if provenance["managedFiles"] != {path.as_posix(): digest(data) for path, data in expected.items()}:
             errors.append("CR provenance 受管文件清单与渲染结果不一致")
         expected[sourceDir / "provenance.json"] = b""
-        for base in bases:
+        for base in (Path("plugins/ava-cr-reports"), Path("clients"), sourceDir):
             actual = {path.relative_to(root) for path in (root / base).rglob("*") if path.is_file()}
             if actual != {path for path in expected if path.is_relative_to(base)}:
                 errors.append(f"CR 目录存在未登记文件: {base}")
